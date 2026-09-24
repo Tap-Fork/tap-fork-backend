@@ -1,0 +1,51 @@
+package com.restaurant.backend.services;
+
+import com.restaurant.backend.DTOs.CreateItemRequest;
+import com.restaurant.backend.interfaces.IItemRepository;
+import com.restaurant.backend.models.Item;
+import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
+
+public class ItemService {
+
+    private final IItemRepository itemRepository;
+
+    public ItemService(IItemRepository itemRepository) {
+        this.itemRepository = itemRepository;
+    }
+
+    private void validateItem(CreateItemRequest dto) {
+        if (dto.name() == null || dto.name().isBlank()) {
+            throw new IllegalArgumentException("Item name cannot be empty");
+        }
+
+        if (dto.description() == null || dto.description().isBlank()) {
+            throw new IllegalArgumentException("Item description cannot be empty");
+        }
+
+        if (dto.price() == null || dto.price() < 0) {
+            throw new IllegalArgumentException("Price cannot be empty or lower than 0");
+        }
+
+        if (dto.status() == null) {
+            throw new IllegalArgumentException("Status cannot be empty");
+        }
+
+        if (dto.category() == null) {
+            throw new IllegalArgumentException("Category cannot be empty");
+        }
+
+    }
+    public void CreateItem(CreateItemRequest dto) {
+        validateItem(dto);
+
+        Item item = new Item(
+                dto.name(),
+                dto.price(),
+                dto.description(),
+                dto.category(),
+                dto.status()
+        );
+
+        itemRepository.save(item);
+    }
+}
