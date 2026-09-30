@@ -41,15 +41,33 @@ public class Item {
             Double price,
             String description,
             Category category,
+            String subCategory,
             Status status
     ) {
         this.name = name;
         this.price = price;
         this.description = description;
         this.category = category;
+        this.subCategory = subCategory;
         this.status = status;
     }
 
-
+    public Item(
+            Long id,
+            String name,
+            Double price,
+            String description,
+            Category category,
+            String subCategory,
+            Status status
+    ) {
+        this.id = id;
+        this.name = name;
+        this.price = price;
+        this.description = description;
+        this.category = category;
+        this.subCategory = subCategory;
+        this.status = status;
+    }
 
 }

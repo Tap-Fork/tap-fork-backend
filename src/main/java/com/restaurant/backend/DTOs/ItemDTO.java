@@ -8,5 +8,6 @@ public record ItemDTO(
         Double price,
         String description,
         Category category,
+        String subCategory,
         Status status
 ) { }
