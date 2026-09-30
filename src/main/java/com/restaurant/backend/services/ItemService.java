@@ -3,7 +3,9 @@ package com.restaurant.backend.services;
 import com.restaurant.backend.DTOs.requests.CreateItemRequest;
 import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ItemService {
 
     private final IItemRepository itemRepository;
