@@ -25,12 +25,14 @@ public class Item {
     private String description;
 
     @Column(name = "category")
+    @Enumerated(EnumType.STRING)
     private Category category;
 
     @Column(name = "subcategory")
     private String subCategory; // SHOULD BE ENUM LATER AND LIST IF APPLICABLE
 
     @Column(name = "status")
+    @Enumerated(EnumType.STRING)
     private Status status;
 
     public Item() {
@@ -50,6 +52,7 @@ public class Item {
         this.status = status;
     }
 
-
-
+    public Long getId() {
+        return id;
+    }
 }
