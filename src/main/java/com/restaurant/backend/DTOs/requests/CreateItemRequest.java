@@ -1,4 +1,4 @@
-package com.restaurant.backend.DTOs;
+package com.restaurant.backend.DTOs.requests;
 
 import com.restaurant.backend.enums.Category;
 import com.restaurant.backend.enums.Status;

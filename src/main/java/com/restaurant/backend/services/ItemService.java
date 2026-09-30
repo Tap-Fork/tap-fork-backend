@@ -1,9 +1,8 @@
 package com.restaurant.backend.services;
 
-import com.restaurant.backend.DTOs.CreateItemRequest;
+import com.restaurant.backend.DTOs.requests.CreateItemRequest;
 import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
-import org.hibernate.cache.spi.support.AbstractReadWriteAccess;
 
 public class ItemService {
 
