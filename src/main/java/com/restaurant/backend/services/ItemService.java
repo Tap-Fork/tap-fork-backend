@@ -1,6 +1,6 @@
 package com.restaurant.backend.services;
 
-import com.restaurant.backend.DTOs.requests.CreateItemRequest;
+import com.restaurant.backend.DTOs.ItemDTO;
 import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
 import org.springframework.stereotype.Service;
@@ -14,7 +14,7 @@ public class ItemService {
         this.itemRepository = itemRepository;
     }
 
-    private void validateItem(CreateItemRequest dto) {
+    private void validateItem(ItemDTO dto) {
         if (dto.name() == null || dto.name().isBlank()) {
             throw new IllegalArgumentException("Item name cannot be empty");
         }
@@ -36,7 +36,7 @@ public class ItemService {
         }
 
     }
-    public void CreateItem(CreateItemRequest dto) {
+    public Long createItem(ItemDTO dto) {
         validateItem(dto);
 
         Item item = new Item(
@@ -48,5 +48,8 @@ public class ItemService {
         );
 
         itemRepository.save(item);
+
+        return item.getId();
+
     }
 }

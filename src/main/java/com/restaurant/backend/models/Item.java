@@ -52,6 +52,7 @@ public class Item {
         this.status = status;
     }
 
-
-
+    public Long getId() {
+        return id;
+    }
 }
