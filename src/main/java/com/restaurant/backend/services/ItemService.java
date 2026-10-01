@@ -83,6 +83,7 @@ public class ItemService {
         }
 
         Item item = new Item(
+                id,
                 dto.name(),
                 dto.price(),
                 dto.description(),
