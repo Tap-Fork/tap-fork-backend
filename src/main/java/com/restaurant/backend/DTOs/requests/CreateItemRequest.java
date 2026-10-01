@@ -1,4 +1,4 @@
-package com.restaurant.backend.DTOs.requests.items;
+package com.restaurant.backend.DTOs.requests;
 
 import com.restaurant.backend.enums.Category;
 import com.restaurant.backend.enums.Status;
@@ -8,6 +8,5 @@ public record CreateItemRequest(
         Double price,
         String description,
         Category category,
-        String subCategory,
         Status status
 ) { }
