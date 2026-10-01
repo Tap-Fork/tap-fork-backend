@@ -6,6 +6,9 @@ import com.restaurant.backend.enums.Status;
 import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
 import org.springframework.stereotype.Service;
+import com.restaurant.backend.DTOs.ApiMessage;
+import com.restaurant.backend.DTOs.requests.CreateItemRequest;
+import org.springframework.http.ResponseEntity;
 
 import java.util.List;
 
@@ -68,5 +71,31 @@ public class ItemService {
                         item.getStatus()
                 ))
                 .toList();
+    }
+
+    public ResponseEntity<?> UpdateItem(ItemDTO dto, Long id) {
+        validateItem(dto);
+        if (!itemRepository.existsById(id)) {
+            int status = 400;
+            return ResponseEntity
+                    .status(status)
+                    .body(new ApiMessage(status, "Item doesn't exists.", null));
+        }
+
+        Item item = new Item(
+                dto.name(),
+                dto.price(),
+                dto.description(),
+                dto.category(),
+                dto.subCategory(),
+                dto.status()
+        );
+
+        itemRepository.save(item);
+
+        int status = 200;
+        return ResponseEntity
+                .status(200)
+                .body(new ApiMessage(status, "Item successfully updated.", null));
     }
 }
