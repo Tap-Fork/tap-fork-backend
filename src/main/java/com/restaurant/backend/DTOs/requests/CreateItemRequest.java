@@ -8,5 +8,6 @@ public record CreateItemRequest(
         Double price,
         String description,
         Category category,
-        Status status
+        Status status,
+        Long subCategoryId
 ) { }

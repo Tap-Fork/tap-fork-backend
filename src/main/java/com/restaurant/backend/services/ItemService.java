@@ -2,16 +2,22 @@ package com.restaurant.backend.services;
 
 import com.restaurant.backend.DTOs.ItemDTO;
 import com.restaurant.backend.interfaces.IItemRepository;
+import com.restaurant.backend.interfaces.ISubCategoryRepository;
 import com.restaurant.backend.models.Item;
+import com.restaurant.backend.models.SubCategory;
 import org.springframework.stereotype.Service;
 
 @Service
 public class ItemService {
 
     private final IItemRepository itemRepository;
+    private final ISubCategoryRepository subCategoryRepository;
 
-    public ItemService(IItemRepository itemRepository) {
+
+    public ItemService(IItemRepository itemRepository, ISubCategoryRepository subCategoryRepository) {
         this.itemRepository = itemRepository;
+        this.subCategoryRepository = subCategoryRepository;
+
     }
 
     private void validateItem(ItemDTO dto) {
@@ -39,13 +45,20 @@ public class ItemService {
     public Long createItem(ItemDTO dto) {
         validateItem(dto);
 
+        SubCategory subCategory = subCategoryRepository
+                .findById(dto.subCategoryId())
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Subcategory not found"));
+
         Item item = new Item(
                 dto.name(),
                 dto.price(),
                 dto.description(),
                 dto.category(),
-                dto.status()
+                dto.status(),
+                subCategory
         );
+
 
         itemRepository.save(item);
 
