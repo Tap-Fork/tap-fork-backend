@@ -37,4 +37,4 @@ out/
 .vscode/
 
 ### Guillem ###
-.env
+.autoenv
