@@ -35,4 +35,19 @@ public class ItemController {
                 .status(HttpStatus.CREATED)
                 .body(itemId);
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<?> UpdateItem(@PathVariable Long id, @RequestBody UpdateItemRequest request)
+    {
+        ItemDTO dto = new ItemDTO(
+                request.name(),
+                request.price(),
+                request.description(),
+                request.category(),
+                request.subCategory(),
+                request.status()
+        );
+
+        return itemService.UpdateItem(dto, id);
+    }
 }

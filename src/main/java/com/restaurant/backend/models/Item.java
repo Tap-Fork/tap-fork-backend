@@ -3,6 +3,8 @@ package com.restaurant.backend.models;
 import com.restaurant.backend.enums.Category;
 import com.restaurant.backend.enums.Status;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.time.LocalDateTime;
 
@@ -10,27 +12,39 @@ import java.time.LocalDateTime;
 @Entity
 @Table(name = "item")
 public class Item {
-
     @Id
+    @Getter
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Getter
+    @Setter
     @Column(name = "name")
     private String name;
 
+    @Getter
+    @Setter
     @Column(name = "price")
     private double price;
 
+    @Getter
+    @Setter
     @Column(name = "description")
     private String description;
 
+    @Getter
+    @Setter
     @Column(name = "category")
     @Enumerated(EnumType.STRING)
     private Category category;
 
+    @Getter
+    @Setter
     @Column(name = "subcategory")
     private String subCategory; // SHOULD BE ENUM LATER AND LIST IF APPLICABLE
 
+    @Getter
+    @Setter
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
     private Status status;
@@ -43,16 +57,15 @@ public class Item {
             Double price,
             String description,
             Category category,
+            String subCategory,
             Status status
     ) {
         this.name = name;
         this.price = price;
         this.description = description;
         this.category = category;
+        this.subCategory = subCategory;
         this.status = status;
     }
 
-    public Long getId() {
-        return id;
-    }
 }
