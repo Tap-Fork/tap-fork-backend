@@ -7,7 +7,6 @@ import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
 import org.springframework.stereotype.Service;
 import com.restaurant.backend.DTOs.ApiMessage;
-import com.restaurant.backend.DTOs.requests.CreateItemRequest;
 import org.springframework.http.ResponseEntity;
 
 import java.util.List;
@@ -51,6 +50,7 @@ public class ItemService {
                 dto.price(),
                 dto.description(),
                 dto.category(),
+                dto.subCategory(),
                 dto.status()
         );
 

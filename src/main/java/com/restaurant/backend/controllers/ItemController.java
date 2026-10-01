@@ -1,9 +1,9 @@
 package com.restaurant.backend.controllers;
 
 import com.restaurant.backend.DTOs.ItemDTO;
-import com.restaurant.backend.DTOs.requests.CreateItemRequest;
+import com.restaurant.backend.DTOs.requests.items.CreateItemRequest;
+import com.restaurant.backend.DTOs.requests.items.UpdateItemRequest;
 import com.restaurant.backend.DTOs.responses.GetItemResponse;
-import com.restaurant.backend.enums.Status;
 import com.restaurant.backend.services.ItemService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -29,6 +29,7 @@ public class ItemController {
                 createItemRequest.price(),
                 createItemRequest.description(),
                 createItemRequest.category(),
+                createItemRequest.subCategory(),
                 createItemRequest.status()
         );
         long itemId = itemService.createItem(itemDTO);
