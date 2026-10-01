@@ -2,19 +2,20 @@ package com.restaurant.backend.services;
 
 import com.restaurant.backend.DTOs.ItemDTO;
 import com.restaurant.backend.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.DTOs.requests.CreateItemRequest;
 import com.restaurant.backend.enums.Status;
 import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
 import org.springframework.stereotype.Service;
 import com.restaurant.backend.DTOs.ApiMessage;
 import org.springframework.http.ResponseEntity;
-
 import java.util.List;
 
 @Service
 public class ItemService {
 
     private final IItemRepository itemRepository;
+    private IItemRepository iItemRepository;
 
     public ItemService(IItemRepository itemRepository) {
         this.itemRepository = itemRepository;
