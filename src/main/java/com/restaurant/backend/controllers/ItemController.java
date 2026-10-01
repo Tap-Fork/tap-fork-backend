@@ -2,10 +2,14 @@ package com.restaurant.backend.controllers;
 
 import com.restaurant.backend.DTOs.ItemDTO;
 import com.restaurant.backend.DTOs.requests.CreateItemRequest;
+import com.restaurant.backend.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.enums.Status;
 import com.restaurant.backend.services.ItemService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("api/V1/items")
@@ -35,4 +39,11 @@ public class ItemController {
                 .status(HttpStatus.CREATED)
                 .body(itemId);
     }
+
+    @GetMapping("/available")
+    public ResponseEntity<List<GetItemResponse>> allAvailable() {
+        return ResponseEntity.ok(itemService.getAllAvailableItems());
+    }
+
+
 }

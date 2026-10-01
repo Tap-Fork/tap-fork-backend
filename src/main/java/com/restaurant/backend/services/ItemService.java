@@ -1,9 +1,13 @@
 package com.restaurant.backend.services;
 
 import com.restaurant.backend.DTOs.ItemDTO;
+import com.restaurant.backend.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.enums.Status;
 import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
 
 @Service
 public class ItemService {
@@ -51,5 +55,18 @@ public class ItemService {
 
         return item.getId();
 
+    }
+
+    public List<GetItemResponse> getAllAvailableItems() {
+        return itemRepository.findByStatus(Status.Visible)
+                .stream()
+                .map(item -> new GetItemResponse(
+                        item.getName(),
+                        item.getPrice(),
+                        item.getDescription(),
+                        item.getCategory(),
+                        item.getStatus()
+                ))
+                .toList();
     }
 }
