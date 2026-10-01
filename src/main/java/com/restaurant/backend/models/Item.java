@@ -28,8 +28,9 @@ public class Item {
     @Enumerated(EnumType.STRING)
     private Category category;
 
-    @Column(name = "subcategory")
-    private String subCategory; // SHOULD BE ENUM LATER AND LIST IF APPLICABLE
+    @ManyToOne
+    @JoinColumn(name = "subcategory_id")
+    private SubCategory subCategory;
 
     @Column(name = "status")
     @Enumerated(EnumType.STRING)
