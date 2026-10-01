@@ -35,7 +35,6 @@ public class Item {
     @Getter
     @Setter
     @Column(name = "category")
-    @Enumerated(EnumType.STRING)
     private Category category;
 
     @Getter
@@ -46,7 +45,6 @@ public class Item {
     @Getter
     @Setter
     @Column(name = "status")
-    @Enumerated(EnumType.STRING)
     private Status status;
 
     public Item() {
