@@ -2,11 +2,12 @@ package com.restaurant.backend.services;
 
 import com.restaurant.backend.DTOs.ApiMessage;
 import com.restaurant.backend.DTOs.ItemDTO;
-import com.restaurant.backend.DTOs.requests.CreateItemRequest;
 import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
 import org.springframework.http.ResponseEntity;
+import org.springframework.stereotype.Service;
 
+@Service
 public class ItemService {
 
     private final IItemRepository itemRepository;
@@ -36,19 +37,6 @@ public class ItemService {
             throw new IllegalArgumentException("Category cannot be empty");
         }
 
-    }
-    public void CreateItem(CreateItemRequest dto) {
-        validateItem(dto);
-
-        Item item = new Item(
-                dto.name(),
-                dto.price(),
-                dto.description(),
-                dto.category(),
-                dto.status()
-        );
-
-        itemRepository.save(item);
     }
 
     public ResponseEntity<?> UpdateItem(ItemDTO dto, Long id) {
