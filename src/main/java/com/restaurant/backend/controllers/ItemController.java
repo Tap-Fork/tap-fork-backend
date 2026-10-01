@@ -1,5 +1,6 @@
 package com.restaurant.backend.controllers;
 
+import com.restaurant.backend.DTOs.ItemDTO;
 import com.restaurant.backend.DTOs.requests.items.UpdateItemRequest;
 import com.restaurant.backend.services.ItemService;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +18,17 @@ public class ItemController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> updateItem(@PathVariable Long id, @RequestBody UpdateItemRequest request)
+    public ResponseEntity<?> UpdateItem(@PathVariable Long id, @RequestBody UpdateItemRequest request)
     {
-        return itemService.updateItem();
+        ItemDTO dto = new ItemDTO(
+                request.name(),
+                request.price(),
+                request.description(),
+                request.category(),
+                request.subCategory(),
+                request.status()
+        );
+
+        return itemService.UpdateItem(dto, id);
     }
 }
