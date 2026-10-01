@@ -1,5 +1,6 @@
 package com.restaurant.backend.services.item;
 
+import com.restaurant.backend.DTOs.ApiMessage;
 import com.restaurant.backend.DTOs.ItemDTO;
 import com.restaurant.backend.enums.Category;
 import com.restaurant.backend.enums.Status;
@@ -12,6 +13,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.ResponseEntity;
 
 import java.util.Optional;
 
@@ -67,5 +69,36 @@ class UpdateItemTest {
         Item actual = captor.getValue();
 
         assertEquals(expected.getPrice(), actual.getPrice());
+    }
+
+    @Test
+    void updateItem_shouldReturn400_whenItemDoesntExist()
+    {
+        // Arrange
+        int status = 400;
+        ResponseEntity<?> expected = ResponseEntity
+                .status(status)
+                .body(new ApiMessage(status, "Item doesn't exists.", null));
+
+        Long id = 1L;
+        Item item = new Item(
+                "CheeseBurger",
+                3.99,
+                "Very accurate description.",
+                Category.Food,
+                "Burger",
+                Status.Visible
+        );
+        ItemDTO ItemDTO = new ItemDTO(item);
+        ArgumentCaptor<Item> captor = ArgumentCaptor.forClass(Item.class);
+
+        when(repo.existsById(id))
+                .thenReturn(false);
+
+        // Act
+        ResponseEntity<?> actual = service.UpdateItem(ItemDTO, id);
+
+        // Assert
+        assertEquals(expected.getStatusCode(), actual.getStatusCode());
     }
 }

@@ -37,19 +37,19 @@ public class ItemService {
         }
 
     }
-//    public void CreateItem(CreateItemRequest dto) {
-//        validateItem(dto);
-//
-//        Item item = new Item(
-//                dto.name(),
-//                dto.price(),
-//                dto.description(),
-//                dto.category(),
-//                dto.status()
-//        );
-//
-//        itemRepository.save(item);
-//    }
+    public void CreateItem(CreateItemRequest dto) {
+        validateItem(dto);
+
+        Item item = new Item(
+                dto.name(),
+                dto.price(),
+                dto.description(),
+                dto.category(),
+                dto.status()
+        );
+
+        itemRepository.save(item);
+    }
 
     public ResponseEntity<?> UpdateItem(ItemDTO dto, Long id) {
         validateItem(dto);
