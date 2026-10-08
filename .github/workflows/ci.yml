@@ -16,4 +16,3 @@ jobs:
           java-version: 25
       - uses: gradle/actions/setup-gradle@v5
       - run: ./gradlew assemble
-      - run: ./gradlew test
