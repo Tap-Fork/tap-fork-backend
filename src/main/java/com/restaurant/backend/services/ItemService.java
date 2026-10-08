@@ -72,13 +72,35 @@ public class ItemService {
                 .toList();
     }
 
-    public void SoftDeleteItem(Long id) {
-        Item item = itemRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Item not found"));
+    public ResponseEntity<?> SoftDeleteItem(Long id) {
+        Item item;
+
+        try {
+            item = itemRepository.findById(id).orElseThrow();
+        }
+        catch(Exception ex) {
+            int status = 500;
+            return ResponseEntity
+                    .status(status)
+                    .body(new ApiMessage(status, "Failed to connect to database", null));
+        }
 
         item.setStatus(Status.Archived);
 
-        itemRepository.save(item);
+       try {
+           itemRepository.save(item);
+       }
+       catch(Exception ex) {
+           int status = 500;
+           return ResponseEntity
+                   .status(status)
+                   .body(new ApiMessage(status, "Failed to connect to database", null));
+       }
+
+       int status = 200;
+       return ResponseEntity
+               .status(status)
+               .body(new ApiMessage(status, "Item successfully archived", null));
     }
 
     public ResponseEntity<?> UpdateItem(ItemDTO dto, Long id) {

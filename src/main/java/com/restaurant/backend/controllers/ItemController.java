@@ -42,8 +42,9 @@ public class ItemController {
 
 
     @DeleteMapping("/{id}")
-    public void softDeleteItem(@PathVariable Long id) {
-        itemService.SoftDeleteItem(id);
+    public ResponseEntity<?> softDeleteItem(@PathVariable Long id)
+    {
+        return itemService.SoftDeleteItem(id);
     }
 
     @PutMapping("/{id}")
