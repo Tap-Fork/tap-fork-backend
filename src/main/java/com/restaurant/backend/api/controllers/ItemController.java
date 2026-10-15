@@ -12,18 +12,19 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("api/V1/items")
+@RequestMapping("/api/V1/items")
 public class ItemController {
 
     private final ItemService itemService;
 
-    public ItemController(ItemService itemService){
+    public ItemController(ItemService itemService) {
         this.itemService = itemService;
     }
 
     @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ResponseEntity<?> createItem(@RequestBody CreateItemRequest createItemRequest) {
+    public ResponseEntity<?> createItem(
+            @RequestBody CreateItemRequest createItemRequest) {
+
         ItemDTO itemDTO = new ItemDTO(
                 createItemRequest.name(),
                 createItemRequest.price(),
@@ -32,9 +33,8 @@ public class ItemController {
                 createItemRequest.subCategory(),
                 createItemRequest.status()
         );
+
         long itemId = itemService.createItem(itemDTO);
-
-
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -47,13 +47,16 @@ public class ItemController {
     }
     
     @DeleteMapping("/{id}")
-    public void SoftDeleteItem(@PathVariable Long id) {
-        itemService.SoftDeleteItem(id);
+    public ResponseEntity<?> softDeleteItem(@PathVariable Long id)
+    {
+        return itemService.SoftDeleteItem(id);
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<?> UpdateItem(@PathVariable Long id, @RequestBody UpdateItemRequest request)
-    {
+    public ResponseEntity<?> updateItem(
+            @PathVariable Long id,
+            @RequestBody UpdateItemRequest request) {
+
         ItemDTO dto = new ItemDTO(
                 request.name(),
                 request.price(),
