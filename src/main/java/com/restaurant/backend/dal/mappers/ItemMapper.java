@@ -2,9 +2,11 @@ package com.restaurant.backend.dal.mappers;
 
 import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.dal.models.Item;
+import org.springframework.stereotype.Component;
 
 import java.nio.charset.StandardCharsets;
 
+@Component
 public class ItemMapper {
 
     public ItemDomain ToDomain(Item entity) {
