@@ -1,12 +1,16 @@
 package com.restaurant.backend.services;
 
-import com.restaurant.backend.DTOs.ApiMessage;
 import com.restaurant.backend.DTOs.ItemDTO;
-import com.restaurant.backend.DTOs.requests.CreateItemRequest;
+import com.restaurant.backend.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.enums.Status;
 import com.restaurant.backend.interfaces.IItemRepository;
 import com.restaurant.backend.models.Item;
+import org.springframework.stereotype.Service;
+import com.restaurant.backend.DTOs.ApiMessage;
 import org.springframework.http.ResponseEntity;
+import java.util.List;
 
+@Service
 public class ItemService {
 
     private final IItemRepository itemRepository;
@@ -37,7 +41,7 @@ public class ItemService {
         }
 
     }
-    public void CreateItem(CreateItemRequest dto) {
+    public Long createItem(ItemDTO dto) {
         validateItem(dto);
 
         Item item = new Item(
@@ -45,10 +49,58 @@ public class ItemService {
                 dto.price(),
                 dto.description(),
                 dto.category(),
+                dto.subCategory(),
                 dto.status()
         );
 
         itemRepository.save(item);
+
+        return item.getId();
+
+    }
+
+    public List<GetItemResponse> getAllAvailableItems() {
+        return itemRepository.findByStatus(Status.Visible)
+                .stream()
+                .map(item -> new GetItemResponse(
+                        item.getName(),
+                        item.getPrice(),
+                        item.getDescription(),
+                        item.getCategory(),
+                        item.getStatus()
+                ))
+                .toList();
+    }
+
+    public ResponseEntity<?> SoftDeleteItem(Long id) {
+        Item item;
+
+        try {
+            item = itemRepository.findById(id).orElseThrow();
+        }
+        catch(Exception ex) {
+            int status = 500;
+            return ResponseEntity
+                    .status(status)
+                    .body(new ApiMessage(status, "Failed to connect to database", null));
+        }
+
+        item.setStatus(Status.Archived);
+
+       try {
+           itemRepository.save(item);
+       }
+       catch(Exception ex) {
+           int status = 500;
+           return ResponseEntity
+                   .status(status)
+                   .body(new ApiMessage(status, "Failed to connect to database", null));
+       }
+
+       int status = 200;
+       return ResponseEntity
+               .status(status)
+               .body(new ApiMessage(status, "Item successfully archived", null));
     }
 
     public ResponseEntity<?> UpdateItem(ItemDTO dto, Long id) {
@@ -61,6 +113,7 @@ public class ItemService {
         }
 
         Item item = new Item(
+                id,
                 dto.name(),
                 dto.price(),
                 dto.description(),

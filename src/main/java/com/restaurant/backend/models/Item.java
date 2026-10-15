@@ -35,6 +35,7 @@ public class Item {
     @Getter
     @Setter
     @Column(name = "category")
+    @Enumerated(EnumType.ORDINAL)
     private Category category;
 
     @Getter
@@ -45,6 +46,7 @@ public class Item {
     @Getter
     @Setter
     @Column(name = "status")
+    @Enumerated(EnumType.ORDINAL)
     private Status status;
 
     public Item() {
