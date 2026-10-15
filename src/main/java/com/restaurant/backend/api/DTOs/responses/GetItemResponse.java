@@ -1,7 +1,7 @@
-package com.restaurant.backend.DTOs.responses;
+package com.restaurant.backend.api.DTOs.responses;
 
-import com.restaurant.backend.enums.Category;
-import com.restaurant.backend.enums.Status;
+import com.restaurant.backend.bll.enums.Category;
+import com.restaurant.backend.bll.enums.Status;
 
 public record GetItemResponse(
         String name,

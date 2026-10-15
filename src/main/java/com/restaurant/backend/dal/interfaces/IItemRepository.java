@@ -1,7 +1,7 @@
-package com.restaurant.backend.interfaces;
+package com.restaurant.backend.dal.interfaces;
 
-import com.restaurant.backend.enums.Status;
-import com.restaurant.backend.models.Item;
+import com.restaurant.backend.bll.enums.Status;
+import com.restaurant.backend.dal.models.Item;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

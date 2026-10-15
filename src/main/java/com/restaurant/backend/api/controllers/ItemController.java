@@ -1,10 +1,10 @@
-package com.restaurant.backend.controllers;
+package com.restaurant.backend.api.controllers;
 
-import com.restaurant.backend.DTOs.ItemDTO;
-import com.restaurant.backend.DTOs.requests.items.CreateItemRequest;
-import com.restaurant.backend.DTOs.requests.items.UpdateItemRequest;
-import com.restaurant.backend.DTOs.responses.GetItemResponse;
-import com.restaurant.backend.services.ItemService;
+import com.restaurant.backend.api.DTOs.ItemDTO;
+import com.restaurant.backend.api.DTOs.requests.items.CreateItemRequest;
+import com.restaurant.backend.api.DTOs.requests.items.UpdateItemRequest;
+import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.bll.services.ItemService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
