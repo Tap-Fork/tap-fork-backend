@@ -27,5 +27,8 @@ jobs:
       - name: Load gradle cache
         uses: gradle/actions/setup-gradle@v5
 
-      - name: Build and test
-        run: ./gradlew build # it's easier to build and test in the same job than having different jobs that have to send the compilation with each-other
+      - name: Build
+        run: ./gradlew assemble
+
+      - name: Run the Tests
+        run: ./gradlew test
