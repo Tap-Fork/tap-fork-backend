@@ -3,6 +3,7 @@ package com.restaurant.backend.controllers;
 import com.restaurant.backend.DTOs.ItemDTO;
 import com.restaurant.backend.DTOs.requests.items.CreateItemRequest;
 import com.restaurant.backend.DTOs.requests.items.UpdateItemRequest;
+import com.restaurant.backend.DTOs.responses.GetItemResponse;
 import com.restaurant.backend.services.ItemService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
