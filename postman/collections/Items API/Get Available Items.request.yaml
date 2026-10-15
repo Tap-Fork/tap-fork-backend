@@ -1,0 +1,57 @@
+$kind: http-request
+method: GET
+url: '{{baseUrl}}/api/V1/items/available'
+order: 2000
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response body is an array", function () {
+          pm.expect(pm.response.json()).to.be.an('array');
+      });
+
+      pm.test("Each item has required fields", function () {
+          const items = pm.response.json();
+          if (items.length > 0) {
+              items.forEach(function (item) {
+                  pm.expect(item).to.have.property('name').that.is.a('string');
+                  pm.expect(item).to.have.property('price').that.is.a('number');
+                  pm.expect(item).to.have.property('description').that.is.a('string');
+                  pm.expect(item).to.have.property('category').that.is.a('string');
+                  pm.expect(item).to.have.property('status').that.is.a('string');
+              });
+          }
+      });
+
+      pm.test("Category values are valid", function () {
+          const items = pm.response.json();
+          const validCategories = ['Food', 'Drink'];
+          if (items.length > 0) {
+              items.forEach(function (item) {
+                  pm.expect(validCategories).to.include(item.category);
+              });
+          }
+      });
+
+      pm.test("Status values are valid", function () {
+          const items = pm.response.json();
+          const validStatuses = ['Visible', 'Hidden', 'Archived'];
+          if (items.length > 0) {
+              items.forEach(function (item) {
+                  pm.expect(validStatuses).to.include(item.status);
+              });
+          }
+      });
+
+      pm.test("All returned items have status Visible", function () {
+          const items = pm.response.json();
+          if (items.length > 0) {
+              items.forEach(function (item) {
+                  pm.expect(item.status).to.eql('Visible');
+              });
+          }
+      });
