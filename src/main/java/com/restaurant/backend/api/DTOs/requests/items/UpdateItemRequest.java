@@ -1,7 +1,7 @@
-package com.restaurant.backend.DTOs.requests.items;
+package com.restaurant.backend.api.DTOs.requests.items;
 
-import com.restaurant.backend.enums.Category;
-import com.restaurant.backend.enums.Status;
+import com.restaurant.backend.bll.enums.Category;
+import com.restaurant.backend.bll.enums.Status;
 
 public record UpdateItemRequest(
         String name,
