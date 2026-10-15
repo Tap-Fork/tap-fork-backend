@@ -1,21 +1,26 @@
-package com.restaurant.backend.services;
+package com.restaurant.backend.bll.services;
 
-import com.restaurant.backend.DTOs.ItemDTO;
-import com.restaurant.backend.DTOs.responses.GetItemResponse;
-import com.restaurant.backend.enums.Status;
-import com.restaurant.backend.interfaces.IItemRepository;
-import com.restaurant.backend.models.Item;
+import com.restaurant.backend.api.DTOs.ItemDTO;
+import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.bll.domains.ItemDomain;
+import com.restaurant.backend.bll.enums.Status;
+import com.restaurant.backend.dal.interfaces.ItemRepository;
+import com.restaurant.backend.dal.interfaces.JpaItemRepository;
+import com.restaurant.backend.dal.models.Item;
 import org.springframework.stereotype.Service;
-import com.restaurant.backend.DTOs.ApiMessage;
+import com.restaurant.backend.api.DTOs.ApiMessage;
 import org.springframework.http.ResponseEntity;
 import java.util.List;
 
 @Service
 public class ItemService {
 
-    private final IItemRepository itemRepository;
+    private final JpaItemRepository jpaItemRepository;
 
-    public ItemService(IItemRepository itemRepository) {
+    private final ItemRepository itemRepository;
+
+    public ItemService(JpaItemRepository jpaItemRepository, ItemRepository itemRepository) {
+        this.jpaItemRepository = jpaItemRepository;
         this.itemRepository = itemRepository;
     }
 
@@ -44,7 +49,7 @@ public class ItemService {
     public Long createItem(ItemDTO dto) {
         validateItem(dto);
 
-        Item item = new Item(
+        ItemDomain item = new ItemDomain(
                 dto.name(),
                 dto.price(),
                 dto.description(),
@@ -73,7 +78,7 @@ public class ItemService {
     }
 
     public ResponseEntity<?> SoftDeleteItem(Long id) {
-        Item item;
+        ItemDomain item;
 
         try {
             item = itemRepository.findById(id).orElseThrow();
@@ -112,7 +117,7 @@ public class ItemService {
                     .body(new ApiMessage(status, "Item doesn't exists.", null));
         }
 
-        Item item = new Item(
+        ItemDomain item = new ItemDomain(
                 id,
                 dto.name(),
                 dto.price(),
