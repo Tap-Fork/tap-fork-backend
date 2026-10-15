@@ -40,7 +40,11 @@ public class ItemController {
                 .body(itemId);
     }
 
-
+    @GetMapping("/available")
+    public ResponseEntity<List<GetItemResponse>> allAvailable() {
+        return ResponseEntity.ok(itemService.getAllAvailableItems());
+    }
+    
     @DeleteMapping("/{id}")
     public ResponseEntity<?> softDeleteItem(@PathVariable Long id)
     {
