@@ -6,10 +6,12 @@ import com.restaurant.backend.dal.interfaces.ItemRepository;
 import com.restaurant.backend.dal.interfaces.JpaItemRepository;
 import com.restaurant.backend.dal.mappers.ItemMapper;
 import com.restaurant.backend.dal.models.Item;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.Optional;
 
+@Repository
 public class ItemRepositoryImpl implements ItemRepository {
 
     private final JpaItemRepository jpaItemRepository;

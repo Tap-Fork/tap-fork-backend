@@ -13,7 +13,7 @@ on:
       - development
 
 jobs:
-  build:
+  build-and-test:
     runs-on: ubuntu-latest
     env:
       SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/testdb
@@ -47,56 +47,5 @@ jobs:
       - name: Load gradle cache
         uses: gradle/actions/setup-gradle@v5
 
-      - name: Build
-        run: ./gradlew assemble testClasses
-
-      - name: Upload build
-        uses: actions/upload-artifact@v4
-        with:
-          name: build
-          path: build/
-          retention-days: 1
-
-  test:
-    needs: build
-    runs-on: ubuntu-latest
-    env:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/testdb
-      SPRING_DATASOURCE_USERNAME: test
-      SPRING_DATASOURCE_PASSWORD: test
-
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_DB: testdb
-          POSTGRES_USER: test
-          POSTGRES_PASSWORD: test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v5
-
-      - name: Setup environment
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: 25
-
-      - name: Load gradle cache
-        uses: gradle/actions/setup-gradle@v5
-
-      - name: Download build
-        uses: actions/download-artifact@v4
-        with:
-          name: build
-          path: build/
-
-      - name: Run the Tests
-        run: ./gradlew test
+      - name: Build and test
+        run: ./gradlew build
