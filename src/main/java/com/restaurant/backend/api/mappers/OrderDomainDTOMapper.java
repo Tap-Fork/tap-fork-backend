@@ -9,7 +9,6 @@ import java.util.List;
 public class OrderDomainDTOMapper {
     public OrderDomain toDomain(OrderDTO dto) {
         return new OrderDomain(
-                dto.id(),
                 dto.tableId(),
                 dto.orderNumber(),
                 dto.createdAt()
@@ -27,7 +26,6 @@ public class OrderDomainDTOMapper {
 
     public OrderDTO toDTO(OrderDomain domain) {
         return new OrderDTO(
-                domain.getId(),
                 domain.getTableId(),
                 domain.getOrderNumber(),
                 domain.getCreatedAt()
