@@ -29,6 +29,9 @@ public class Order {
     @Column(name = "createdAt")
     private Date createdAt;
 
+    public Order() {
+    }
+
     public Order(
             Long id,
             Long tableId,
