@@ -1,18 +1,13 @@
 package com.restaurant.backend.services.item;
 
 import com.restaurant.backend.api.DTOs.ApiMessage;
-import com.restaurant.backend.api.DTOs.ItemDTO;
 import com.restaurant.backend.bll.domains.ItemDomain;
-import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.Status;
 import com.restaurant.backend.dal.interfaces.ItemRepository;
-import com.restaurant.backend.dal.interfaces.JpaItemRepository;
-import com.restaurant.backend.dal.models.Item;
 import com.restaurant.backend.bll.services.ItemService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
