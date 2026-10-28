@@ -1,8 +1,8 @@
-package com.restaurant.backend.DTOs;
+package com.restaurant.backend.api.DTOs;
 
-import com.restaurant.backend.enums.Category;
-import com.restaurant.backend.enums.Status;
-import com.restaurant.backend.models.Item;
+import com.restaurant.backend.bll.enums.Category;
+import com.restaurant.backend.bll.enums.Status;
+import com.restaurant.backend.dal.models.Item;
 
 public record ItemDTO(
         String name,
