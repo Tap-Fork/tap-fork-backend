@@ -1,9 +1,6 @@
 package com.restaurant.backend.api.mappers;
 
-import com.restaurant.backend.api.DTOs.OrderDTO;
-import com.restaurant.backend.api.DTOs.ItemDTO;
 import com.restaurant.backend.api.DTOs.OrderItemDTO;
-import com.restaurant.backend.bll.domains.OrderDomain;
 import com.restaurant.backend.bll.domains.OrderItemDomain;
 
 import java.util.Collections;
