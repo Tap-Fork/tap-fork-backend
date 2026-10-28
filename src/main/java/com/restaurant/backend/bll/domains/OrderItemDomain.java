@@ -27,4 +27,11 @@ public class OrderItemDomain {
         this.itemId = itemId;
         this.status = status;
     }
+
+    public OrderItemDomain(Long orderId, Long itemId, OrderItemStatus status)
+    {
+        this.orderId= orderId;
+        this.itemId = itemId;
+        this.status = status;
+    }
 }
