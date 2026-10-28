@@ -5,6 +5,7 @@ import com.restaurant.backend.api.DTOs.requests.items.CreateItemRequest;
 import com.restaurant.backend.api.DTOs.requests.items.UpdateItemRequest;
 import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
 import com.restaurant.backend.bll.services.ItemService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -23,7 +24,7 @@ public class ItemController {
 
     @PostMapping
     public ResponseEntity<?> createItem(
-            @RequestBody CreateItemRequest createItemRequest) {
+            @Valid @RequestBody CreateItemRequest createItemRequest) {
 
         ItemDTO itemDTO = new ItemDTO(
                 createItemRequest.name(),
