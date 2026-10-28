@@ -3,6 +3,7 @@ package com.restaurant.backend.api.controllers;
 import com.restaurant.backend.api.DTOs.ItemDTO;
 import com.restaurant.backend.api.DTOs.requests.items.CreateItemRequest;
 import com.restaurant.backend.api.DTOs.requests.items.UpdateItemRequest;
+import com.restaurant.backend.api.DTOs.responses.GetAllItemsResponse;
 import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
 import com.restaurant.backend.bll.services.ItemService;
 import jakarta.validation.Valid;
@@ -45,6 +46,11 @@ public class ItemController {
     @GetMapping("/available")
     public ResponseEntity<List<GetItemResponse>> allAvailable() {
         return ResponseEntity.ok(itemService.getAllAvailableItems());
+    }
+
+    @GetMapping
+    public ResponseEntity<List<GetAllItemsResponse>> getAllItems() {
+        return ResponseEntity.ok(itemService.getAllItems());
     }
     
     @DeleteMapping("/{id}")

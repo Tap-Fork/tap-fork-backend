@@ -2,6 +2,7 @@ package com.restaurant.backend.bll.services;
 
 import com.restaurant.backend.api.DTOs.ItemDTO;
 import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.api.DTOs.responses.GetAllItemsResponse;
 import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.enums.Status;
 import com.restaurant.backend.dal.interfaces.ItemRepository;
@@ -58,9 +59,9 @@ public class ItemService {
                 dto.status()
         );
 
-        itemRepository.save(item);
+        ItemDomain savedItem = itemRepository.save(item);
 
-        return item.getId();
+        return savedItem.getId();
 
     }
 
@@ -72,6 +73,21 @@ public class ItemService {
                         item.getPrice(),
                         item.getDescription(),
                         item.getCategory(),
+                        item.getStatus()
+                ))
+                .toList();
+    }
+
+    public List<GetAllItemsResponse> getAllItems() {
+        return itemRepository.findAll()
+                .stream()
+                .map(item -> new GetAllItemsResponse(
+                        item.getId(),
+                        item.getName(),
+                        item.getPrice(),
+                        item.getDescription(),
+                        item.getCategory(),
+                        item.getSubCategory(),
                         item.getStatus()
                 ))
                 .toList();
