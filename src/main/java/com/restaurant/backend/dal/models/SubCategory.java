@@ -1,4 +1,4 @@
-package com.restaurant.backend.models;
+package com.restaurant.backend.dal.models;
 
 
 import jakarta.persistence.*;

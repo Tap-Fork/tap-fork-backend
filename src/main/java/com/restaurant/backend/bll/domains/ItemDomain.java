@@ -2,7 +2,6 @@ package com.restaurant.backend.bll.domains;
 
 import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.Status;
-import com.restaurant.backend.dal.models.Item;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -24,7 +23,7 @@ public class ItemDomain {
     private Category category;
     @Getter
     @Setter
-    private String subCategory;
+    private SubCategoryDomain subCategory;
     @Getter
     @Setter
     private Status status;
@@ -35,7 +34,7 @@ public class ItemDomain {
             Double price,
             String description,
             Category category,
-            String subCategory,
+            SubCategoryDomain subCategory,
             Status status
     ) {
             this.id = id;
@@ -52,7 +51,7 @@ public class ItemDomain {
             Double price,
             String description,
             Category category,
-            String subCategory,
+            SubCategoryDomain subCategory,
             Status status
     ) {
             this.id = null;

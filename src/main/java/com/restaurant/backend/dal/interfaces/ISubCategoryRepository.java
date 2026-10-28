@@ -1,4 +1,4 @@
-package com.restaurant.backend.interfaces;
+package com.restaurant.backend.dal.interfaces;
 
 
 import com.restaurant.backend.models.SubCategory;

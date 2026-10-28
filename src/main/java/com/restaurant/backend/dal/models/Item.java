@@ -2,10 +2,10 @@ package com.restaurant.backend.dal.models;
 
 import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.Status;
+import com.restaurant.backend.dal.models.SubCategory;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-
 
 @Entity
 @Table(name = "item")
@@ -37,6 +37,8 @@ public class Item {
     @Enumerated(EnumType.ORDINAL)
     private Category category;
 
+    @Getter
+    @Setter
     @ManyToOne
     @JoinColumn(name = "subcategory_id")
     private SubCategory subCategory;
@@ -64,7 +66,6 @@ public class Item {
         this.category = category;
         this.subCategory = subCategory;
         this.status = status;
-        this.subCategory = subCategory;
     }
 
     public Item(
@@ -82,11 +83,6 @@ public class Item {
         this.description = description;
         this.category = category;
         this.status = status;
-        this.subCategory = subCategory;
-    }
-    }
-
-    public void setSubCategory(SubCategory subCategory) {
         this.subCategory = subCategory;
     }
 }

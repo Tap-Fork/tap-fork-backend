@@ -9,7 +9,7 @@ public record ItemDTO(
         Double price,
         String description,
         Category category,
-        String subCategory,
+        Long subCategory,
         Status status
 ) {
     public ItemDTO(Item item) {
