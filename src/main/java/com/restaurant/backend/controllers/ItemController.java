@@ -25,7 +25,8 @@ public class ItemController {
                 createItemRequest.price(),
                 createItemRequest.description(),
                 createItemRequest.category(),
-                createItemRequest.status()
+                createItemRequest.status(),
+                createItemRequest.subCategoryId()
         );
         long itemId = itemService.createItem(itemDTO);
 

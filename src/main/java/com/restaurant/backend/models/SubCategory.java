@@ -22,10 +22,6 @@ public class SubCategory {
     public SubCategory(){
     }
 
-    public SubCategory(Long id, String name){
-        this.id =id;
-        this.name = name;
-    }
     public SubCategory(String name) {
         this.name = name;
     }
