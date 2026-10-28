@@ -56,7 +56,7 @@ public class ItemController {
     @PutMapping("/{id}")
     public ResponseEntity<?> updateItem(
             @PathVariable Long id,
-            @RequestBody UpdateItemRequest request) {
+            @Valid @RequestBody UpdateItemRequest request) {
 
         ItemDTO dto = new ItemDTO(
                 request.name(),

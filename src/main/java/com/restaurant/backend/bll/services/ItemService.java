@@ -15,12 +15,9 @@ import java.util.List;
 @Service
 public class ItemService {
 
-    private final JpaItemRepository jpaItemRepository;
-
     private final ItemRepository itemRepository;
 
-    public ItemService(JpaItemRepository jpaItemRepository, ItemRepository itemRepository) {
-        this.jpaItemRepository = jpaItemRepository;
+    public ItemService(ItemRepository itemRepository) {
         this.itemRepository = itemRepository;
     }
 
@@ -58,10 +55,9 @@ public class ItemService {
                 dto.status()
         );
 
-        itemRepository.save(item);
+        ItemDomain savedItem = itemRepository.save(item);
 
-        return item.getId();
-
+        return savedItem.getId();
     }
 
     public List<GetItemResponse> getAllAvailableItems() {
