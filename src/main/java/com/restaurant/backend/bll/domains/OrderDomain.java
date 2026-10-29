@@ -39,4 +39,19 @@ public class OrderDomain {
         this.createdAt = createdAt;
         this.items = items;
     }
+
+    public OrderDomain(Long id, Long tableId, Long orderNumber, Date createdAt)
+    {
+        this.id = id;
+        this.tableId = tableId;
+        this.orderNumber = orderNumber;
+        this.createdAt = createdAt;
+    }
+
+    public OrderDomain(Long tableId, Long orderNumber, Date createdAt)
+    {
+        this.tableId = tableId;
+        this.orderNumber = orderNumber;
+        this.createdAt = createdAt;
+    }
 }
