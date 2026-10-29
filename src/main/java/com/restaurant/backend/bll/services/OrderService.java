@@ -30,7 +30,8 @@ public class OrderService {
         Date today = new Date();
         OrderDomain order;
         try {
-            order = orderRepository.findOrderByOrderNumberAndCreatedAt(orderNumber, today).orElseThrow();
+            order = orderRepository.findOrderByOrderNumberAndCreatedAt(orderNumber, today)
+                    .orElseThrow(() -> new OrderNotFoundException("Order not found"));
         }
         catch (OrderNotFoundException ex) {
             int status = 404;
