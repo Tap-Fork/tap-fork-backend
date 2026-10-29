@@ -28,5 +28,7 @@ public record CreateItemRequest(
         String subCategory,
 
         @NotNull(message = "Status is required")
-        Status status
+        Status status,
+
+        String imageUrl
 ) { }

@@ -18,7 +18,8 @@ public class ItemMapper {
                 entity.getDescription(),
                 entity.getCategory(),
                 entity.getSubCategory(),
-                entity.getStatus()
+                entity.getStatus(),
+                entity.getImageUrl()
         );
     }
 

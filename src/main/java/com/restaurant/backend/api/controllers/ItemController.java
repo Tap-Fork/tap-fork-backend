@@ -4,6 +4,8 @@ import com.restaurant.backend.api.DTOs.ItemDTO;
 import com.restaurant.backend.api.DTOs.requests.items.CreateItemRequest;
 import com.restaurant.backend.api.DTOs.requests.items.UpdateItemRequest;
 import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.api.mappers.ItemDomainDTOMapper;
+import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.services.ItemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -11,15 +13,20 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/api/V1/items")
+@CrossOrigin(origins = "http://localhost:5173")
 public class ItemController {
 
     private final ItemService itemService;
 
-    public ItemController(ItemService itemService) {
+    private final ItemDomainDTOMapper itemDomainDTOMapper;
+
+    public ItemController(ItemService itemService, ItemDomainDTOMapper itemDomainDTOMapper) {
         this.itemService = itemService;
+        this.itemDomainDTOMapper = itemDomainDTOMapper;
     }
 
     @PostMapping
@@ -32,7 +39,8 @@ public class ItemController {
                 createItemRequest.description(),
                 createItemRequest.category(),
                 createItemRequest.subCategory(),
-                createItemRequest.status()
+                createItemRequest.status(),
+                createItemRequest.imageUrl()
         );
 
         long itemId = itemService.createItem(itemDTO);
@@ -45,6 +53,17 @@ public class ItemController {
     @GetMapping("/available")
     public ResponseEntity<List<GetItemResponse>> allAvailable() {
         return ResponseEntity.ok(itemService.getAllAvailableItems());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<GetItemResponse> getItemById(
+            @PathVariable Long id
+    ) {
+        ItemDomain item = itemService.getItemById(id);
+
+        GetItemResponse response = itemDomainDTOMapper.ToResponse(item);
+
+        return ResponseEntity.ok(response);
     }
     
     @DeleteMapping("/{id}")
@@ -64,7 +83,8 @@ public class ItemController {
                 request.description(),
                 request.category(),
                 request.subCategory(),
-                request.status()
+                request.status(),
+                request.imageUrl()
         );
 
         return itemService.UpdateItem(dto, id);

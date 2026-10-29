@@ -7,18 +7,31 @@ import com.restaurant.backend.bll.enums.Status;
 import com.restaurant.backend.dal.interfaces.ItemRepository;
 import com.restaurant.backend.dal.interfaces.JpaItemRepository;
 import com.restaurant.backend.dal.models.Item;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import com.restaurant.backend.api.DTOs.ApiMessage;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.server.ResponseStatusException;
+
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class ItemService {
 
     private final ItemRepository itemRepository;
 
+
     public ItemService(ItemRepository itemRepository) {
         this.itemRepository = itemRepository;
+    }
+
+    public ItemDomain getItemById(Long id) {
+        return itemRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Item not found with id: " + id
+                ));
     }
 
     private void validateItem(ItemDTO dto) {
@@ -64,11 +77,13 @@ public class ItemService {
         return itemRepository.findByStatus(Status.Visible)
                 .stream()
                 .map(item -> new GetItemResponse(
+                        item.getId(),
                         item.getName(),
                         item.getPrice(),
                         item.getDescription(),
                         item.getCategory(),
-                        item.getStatus()
+                        item.getStatus(),
+                        item.getImageUrl()
                 ))
                 .toList();
     }
@@ -120,7 +135,8 @@ public class ItemService {
                 dto.description(),
                 dto.category(),
                 dto.subCategory(),
-                dto.status()
+                dto.status(),
+                dto.imageUrl()
         );
 
         itemRepository.save(item);

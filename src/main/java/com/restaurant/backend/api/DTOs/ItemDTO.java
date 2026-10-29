@@ -10,7 +10,8 @@ public record ItemDTO(
         String description,
         Category category,
         String subCategory,
-        Status status
+        Status status,
+        String imageUrl
 ) {
     public ItemDTO(Item item) {
         this(
@@ -19,7 +20,8 @@ public record ItemDTO(
                 item.getDescription(),
                 item.getCategory(),
                 item.getSubCategory(),
-                item.getStatus()
+                item.getStatus(),
+                item.getImageUrl()
         );
     }
 }

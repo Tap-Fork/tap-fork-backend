@@ -28,6 +28,9 @@ public class ItemDomain {
     @Getter
     @Setter
     private Status status;
+    @Getter
+    @Setter
+    private String imageUrl;
 
     public ItemDomain(
             Long id,
@@ -36,7 +39,8 @@ public class ItemDomain {
             String description,
             Category category,
             String subCategory,
-            Status status
+            Status status,
+            String imageUrl
     ) {
             this.id = id;
             this.name = name;
@@ -45,6 +49,7 @@ public class ItemDomain {
             this.category = category;
             this.subCategory = subCategory;
             this.status = status;
+            this.imageUrl = imageUrl;
     }
 
     public ItemDomain(

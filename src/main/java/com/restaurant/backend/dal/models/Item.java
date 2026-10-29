@@ -47,6 +47,11 @@ public class Item {
     @Enumerated(EnumType.STRING)
     private Status status;
 
+    @Getter
+    @Setter
+    @Column(name = "imageurl")
+    private String imageUrl;
+
     public Item() {
     }
 
@@ -82,5 +87,23 @@ public class Item {
         this.category = category;
         this.subCategory = subCategory;
         this.status = status;
+    }
+
+    public Item(
+            String name,
+            Double price,
+            String description,
+            Category category,
+            String subCategory,
+            Status status,
+            String imageUrl
+    ) {
+        this.name = name;
+        this.price = price;
+        this.description = description;
+        this.category = category;
+        this.subCategory = subCategory;
+        this.status = status;
+        this.imageUrl = imageUrl;
     }
 }
