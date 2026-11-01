@@ -43,12 +43,12 @@ public class ItemController {
                 .body(itemId);
     }
 
-    @GetMapping("/available")
+    @GetMapping("/available") // for customers
     public ResponseEntity<List<GetItemResponse>> allAvailable() {
         return ResponseEntity.ok(itemService.getAllAvailableItems());
     }
 
-    @GetMapping
+    @GetMapping // for employees
     public ResponseEntity<List<GetAllItemsResponse>> getAllItems() {
         return ResponseEntity.ok(itemService.getAllItems());
     }
