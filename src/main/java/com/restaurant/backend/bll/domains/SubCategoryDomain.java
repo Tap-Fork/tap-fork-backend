@@ -15,7 +15,7 @@ public class SubCategoryDomain {
 
 
 
-    public SubcategoryDomain(Long id, String name){
+    public SubCategoryDomain(Long id, String name){
         this.id = id;
         this.name = name;
     }
