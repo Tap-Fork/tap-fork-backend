@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
@@ -27,7 +28,7 @@ public class Order {
     @Getter
     @Setter
     @Column(name = "createdAt")
-    private Date createdAt;
+    private LocalDate createdAt;
 
     public Order() {
     }
@@ -36,7 +37,7 @@ public class Order {
             Long id,
             Long tableId,
             Long orderNumber,
-            Date createdAt
+            LocalDate createdAt
     ) {
         this.id = id;
         this.tableId = tableId;
@@ -47,7 +48,7 @@ public class Order {
     public Order(
             Long tableId,
             Long orderNumber,
-            Date createdAt
+            LocalDate createdAt
     ) {
         this.tableId = tableId;
         this.orderNumber = orderNumber;

@@ -1,8 +1,13 @@
 package com.restaurant.backend.bll.services;
 
 import com.restaurant.backend.api.DTOs.OrderDTO;
+import com.restaurant.backend.api.DTOs.requests.orders.CreateOrder;
+import com.restaurant.backend.api.DTOs.requests.orders.CreateOrderItem;
 import com.restaurant.backend.bll.domains.OrderDomain;
+import com.restaurant.backend.bll.domains.OrderItemDomain;
+import com.restaurant.backend.bll.enums.OrderItemStatus;
 import com.restaurant.backend.dal.interfaces.*;
+import jakarta.transaction.Transactional;
 import org.springframework.stereotype.Service;
 import com.restaurant.backend.api.DTOs.ItemDTO;
 import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
@@ -12,6 +17,9 @@ import com.restaurant.backend.dal.models.Item;
 import org.springframework.stereotype.Service;
 import com.restaurant.backend.api.DTOs.ApiMessage;
 import org.springframework.http.ResponseEntity;
+
+import java.time.LocalDate;
+import java.util.Date;
 import java.util.List;
 
 @Service
@@ -19,8 +27,11 @@ public class OrderService {
 
     private final OrderRepository orderRepository;
 
-    public OrderService(OrderRepository orderRepository) {
+    private final OrderItemRepository orderItemRepository;
+
+    public OrderService(OrderRepository orderRepository, OrderItemRepository orderItemRepository) {
         this.orderRepository = orderRepository;
+        this.orderItemRepository = orderItemRepository;
     }
 
     private void validateOrder(OrderDTO orderdto) {
@@ -37,18 +48,37 @@ public class OrderService {
         }
     }
 
-    public Long createOrder(OrderDTO orderdto) {
-        validateOrder(orderdto);
+    @Transactional
+    public Long createOrder(OrderDTO dto, List<CreateOrderItem> items) {
 
-        OrderDomain order = new OrderDomain(
-                orderdto.tableId(),
-                orderdto.orderNumber(),
-                orderdto.createdAt()
+        validateOrder(dto);
+
+        OrderDomain saved = orderRepository.save(new OrderDomain(
+                dto.tableId(),
+                dto.orderNumber(),
+                LocalDate.now()
+        ));
+
+        for (CreateOrderItem item : items) {
+            orderItemRepository.save(new OrderItemDomain(
+                    saved.getId(),
+                    item.itemId(),
+                    OrderItemStatus.Ordered
+            ));
+        }
+        return saved.getId();
+    }
+
+    public Long createOrderItem(Long orderId, CreateOrderItem dto) {
+
+        OrderItemDomain orderItemDomain = new OrderItemDomain(
+                orderId,
+                dto.itemId(),
+                OrderItemStatus.Ordered
         );
 
-        orderRepository.save(order);
+        orderItemRepository.save(orderItemDomain);
 
-        return order.getId();
-
+        return orderItemDomain.getId();
     }
 }

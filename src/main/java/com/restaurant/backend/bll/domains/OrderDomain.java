@@ -3,6 +3,7 @@ package com.restaurant.backend.bll.domains;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public class OrderDomain {
@@ -17,9 +18,9 @@ public class OrderDomain {
     private Long orderNumber;
     @Getter
     @Setter
-    private Date createdAt;
+    private LocalDate createdAt;
 
-    public OrderDomain(Long id, Long tableId, Long orderNumber, Date createdAt)
+    public OrderDomain(Long id, Long tableId, Long orderNumber, LocalDate createdAt)
     {
         this.id = id;
         this.tableId = tableId;
@@ -27,7 +28,7 @@ public class OrderDomain {
         this.createdAt = createdAt;
     }
 
-    public OrderDomain(Long tableId, Long orderNumber, Date createdAt)
+    public OrderDomain(Long tableId, Long orderNumber, LocalDate createdAt)
     {
         this.tableId = tableId;
         this.orderNumber = orderNumber;
