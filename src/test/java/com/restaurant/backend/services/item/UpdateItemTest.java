@@ -1,15 +1,12 @@
 package com.restaurant.backend.services.item;
 
-import com.restaurant.backend.api.DTOs.ApiMessage;
-import com.restaurant.backend.api.DTOs.ItemDTO;
-import com.restaurant.backend.bll.domains.ItemDomain;
-import com.restaurant.backend.bll.enums.Category;
-import com.restaurant.backend.bll.enums.Status;
-import com.restaurant.backend.dal.interfaces.ItemRepository;
-import com.restaurant.backend.dal.interfaces.JpaItemRepository;
-import com.restaurant.backend.dal.models.Item;
-import com.restaurant.backend.bll.services.ItemService;
-import jakarta.validation.constraints.AssertFalse;
+import com.restaurant.backend.DTOs.ApiMessage;
+import com.restaurant.backend.DTOs.ItemDTO;
+import com.restaurant.backend.enums.Category;
+import com.restaurant.backend.enums.Status;
+import com.restaurant.backend.interfaces.IItemRepository;
+import com.restaurant.backend.models.Item;
+import com.restaurant.backend.services.ItemService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -18,7 +15,9 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.ResponseEntity;
 
-import static org.junit.jupiter.api.Assertions.*;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -27,7 +26,7 @@ import static org.mockito.Mockito.when;
 class UpdateItemTest {
 
     @Mock
-    ItemRepository itemRepository;
+    private IItemRepository repo;
 
     @InjectMocks
     private ItemService service;
@@ -53,21 +52,21 @@ class UpdateItemTest {
                 Status.Visible
         );
         ItemDTO ItemDTO = new ItemDTO(expected);
-        ArgumentCaptor<ItemDomain> captor = ArgumentCaptor.forClass(ItemDomain.class);
+        ArgumentCaptor<Item> captor = ArgumentCaptor.forClass(Item.class);
 
-        when(itemRepository.existsById(id))
+        when(repo.existsById(id))
                 .thenReturn(true);
 
-        when(itemRepository.save(any(ItemDomain.class)))
+        when(repo.save(any(Item.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
         service.UpdateItem(ItemDTO, id);
 
         // Assert
-        verify(itemRepository).save(captor.capture());
+        verify(repo).save(captor.capture());
 
-        ItemDomain actual = captor.getValue();
+        Item actual = captor.getValue();
 
         assertEquals(expected.getPrice(), actual.getPrice());
     }
@@ -91,9 +90,9 @@ class UpdateItemTest {
                 Status.Visible
         );
         ItemDTO ItemDTO = new ItemDTO(item);
-        ArgumentCaptor<ItemDomain> captor = ArgumentCaptor.forClass(ItemDomain.class);
+        ArgumentCaptor<Item> captor = ArgumentCaptor.forClass(Item.class);
 
-        when(itemRepository.existsById(id))
+        when(repo.existsById(id))
                 .thenReturn(false);
 
         // Act

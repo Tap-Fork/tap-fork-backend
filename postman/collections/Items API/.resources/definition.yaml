@@ -1,5 +1,0 @@
-$kind: collection
-name: Items API
-variables:
-  - key: createdItemId
-    value: ''
