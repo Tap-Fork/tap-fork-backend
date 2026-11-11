@@ -51,11 +51,6 @@ public class ItemController {
     @GetMapping // for employees
     public ResponseEntity<List<GetAllItemsResponse>> getAllItems() {
         return ResponseEntity.ok(itemService.getAllItems());
-=======
-    @GetMapping("")
-    public ResponseEntity<List<GetItemResponse>> All() {
-        return ResponseEntity.ok((itemService.getAllItems()));
->>>>>>> Stashed changes
     }
     
     @DeleteMapping("/{id}")

@@ -12,8 +12,6 @@ public interface ItemRepository {
 
     List<ItemDomain> findByStatus(Status status);
 
-    List<ItemDomain> findAll();
-
     Optional<ItemDomain> findById(Long id);
 
     boolean existsById(Long id);
