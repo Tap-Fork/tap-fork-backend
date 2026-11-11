@@ -78,6 +78,10 @@ public class ItemService {
                 .stream()
                 .map(item -> new GetAllItemsResponse(
                         item.getId(),
+    public List<GetItemResponse> getAllItems() {
+        return itemRepository.findAll()
+                .stream()
+                .map(item -> new GetItemResponse(
                         item.getName(),
                         item.getPrice(),
                         item.getDescription(),
