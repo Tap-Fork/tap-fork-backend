@@ -51,4 +51,8 @@ public class ItemRepositoryImpl implements ItemRepository {
         return jpaItemRepository.existsById(id);
     }
 
+    @Override
+    public List<ItemDomain> findAll() {
+        return jpaItemRepository.findAll().stream().map(itemMapper::ToDomain).toList();
+    }
 }

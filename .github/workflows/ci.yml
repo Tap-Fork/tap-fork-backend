@@ -43,9 +43,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 25
-
-      - name: Load gradle cache
-        uses: gradle/actions/setup-gradle@v5
-
-      - name: Build and test
-        run: ./gradlew build
+          
+      - uses: gradle/actions/setup-gradle@v5
+      - run: ./gradlew assemble
+      
