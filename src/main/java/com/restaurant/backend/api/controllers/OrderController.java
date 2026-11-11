@@ -11,13 +11,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api/V1/orders")
 public class OrderController {
-
     private final OrderService service;
 
+    // Constructor
     public OrderController(OrderService service) {
         this.service = service;
     }
 
+    // Method
     @GetMapping("/{orderNumber}")
     public ResponseEntity<?> getOrderByOrderNumber(@PathVariable Long orderNumber) {
         return service.getOrderByOrderNumber(orderNumber);

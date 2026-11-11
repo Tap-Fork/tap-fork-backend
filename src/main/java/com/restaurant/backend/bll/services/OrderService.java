@@ -16,16 +16,17 @@ import java.util.List;
 
 @Service
 public class OrderService {
-
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
     private final OrderDomainDTOMapper mapper = new OrderDomainDTOMapper();
 
+    // Constructor
     public OrderService(OrderRepository orderRepository, OrderItemRepository orderItemRepository) {
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
     }
 
+    // Method
     public ResponseEntity<?> getOrderByOrderNumber(Long orderNumber) {
         Date today = new Date();
         OrderDomain order;

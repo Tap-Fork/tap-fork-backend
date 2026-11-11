@@ -14,10 +14,12 @@ public class OrderRepositoryImpl implements OrderRepository {
     private final JpaOrderRepository jpaOrderRepository;
     private final OrderMapper mapper = new OrderMapper();
 
+    // Constructor
     public OrderRepositoryImpl(JpaOrderRepository jpaOrderRepository) {
         this.jpaOrderRepository = jpaOrderRepository;
     }
 
+    // Method
     public Optional<OrderDomain> findOrderByOrderNumberAndCreatedAt(Long orderNumber, Date createdAt) {
         return jpaOrderRepository.findByOrderNumberAndCreatedAt(orderNumber, createdAt)
                 .map(mapper::toDomain);
