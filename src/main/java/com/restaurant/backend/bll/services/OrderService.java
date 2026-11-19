@@ -5,12 +5,16 @@ import com.restaurant.backend.api.DTOs.OrderDTO;
 import com.restaurant.backend.api.mappers.OrderDomainDTOMapper;
 import com.restaurant.backend.bll.domains.OrderDomain;
 import com.restaurant.backend.bll.domains.OrderItemDomain;
+import com.restaurant.backend.bll.enums.OrderItemStatus;
 import com.restaurant.backend.bll.exceptions.OrderNotFoundException;
 import com.restaurant.backend.dal.interfaces.OrderItemRepository;
 import com.restaurant.backend.dal.interfaces.OrderRepository;
+import com.restaurant.backend.dal.repositories.OrderRepositoryImpl;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 
@@ -28,10 +32,9 @@ public class OrderService {
 
     // Method
     public ResponseEntity<?> getOrderByOrderNumber(Long orderNumber) {
-        Date today = new Date();
         OrderDomain order;
         try {
-            order = orderRepository.findOrderByOrderNumberAndCreatedAt(orderNumber, today)
+            order = orderRepository.findOrderByOrderNumberAndCreatedAt(orderNumber, LocalDate.now())
                     .orElseThrow(() -> new OrderNotFoundException("Order not found"));
         }
         catch (OrderNotFoundException ex) {
@@ -64,5 +67,33 @@ public class OrderService {
         return ResponseEntity
                 .status(status)
                 .body(new ApiMessage(status, "Order successfully got", orderDTO));
+    }
+
+    // Method
+    public ResponseEntity<?> changeStatus(OrderItemStatus status, Long orderNumber) {
+        OrderDomain order;
+        try {
+            order = orderRepository.findOrderByOrderNumberAndCreatedAt(orderNumber, LocalDate.now())
+                    .orElseThrow(() -> new OrderNotFoundException("Order not found"));
+            order.setStatus(status);
+            orderRepository.save(order);
+        }
+        catch (OrderNotFoundException ex) {
+            int code = 404;
+            return ResponseEntity
+                    .status(code)
+                    .body(new ApiMessage(code, "Failed to find Order", null));
+        }
+        catch (Exception ex) {
+            int code = 500;
+            return ResponseEntity
+                    .status(code)
+                    .body(new ApiMessage(code, "Failed to connect to database", null));
+        }
+
+        int code = 200;
+        return ResponseEntity
+                .status(code)
+                .body(new ApiMessage(code, "Order status successfully updated", order));
     }
 }

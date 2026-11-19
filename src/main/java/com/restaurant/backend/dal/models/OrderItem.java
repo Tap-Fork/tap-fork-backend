@@ -28,7 +28,7 @@
 
         @Getter
         @Setter
-        @Column(name = "status")
+        @Enumerated(EnumType.STRING)
         private OrderItemStatus status;
 
         public OrderItem() {
