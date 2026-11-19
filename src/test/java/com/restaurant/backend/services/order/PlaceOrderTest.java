@@ -2,10 +2,14 @@ package com.restaurant.backend.services.order;
 
 import com.restaurant.backend.api.DTOs.OrderDTO;
 import com.restaurant.backend.api.DTOs.requests.orders.CreateOrderItem;
+import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.domains.OrderDomain;
 import com.restaurant.backend.bll.domains.OrderItemDomain;
+import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.OrderItemStatus;
+import com.restaurant.backend.bll.enums.Status;
 import com.restaurant.backend.bll.services.OrderService;
+import com.restaurant.backend.dal.interfaces.ItemRepository;
 import com.restaurant.backend.dal.interfaces.OrderItemRepository;
 import com.restaurant.backend.dal.interfaces.OrderRepository;
 import org.junit.jupiter.api.Test;
@@ -15,6 +19,10 @@ import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import tools.jackson.databind.ObjectMapper;
+
+import java.math.BigDecimal;
+import java.util.Optional;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -27,6 +35,12 @@ import static org.mockito.Mockito.*;
 class PlaceOrderTest {
 
     private static final Long SAVED_ORDER_ID = 42L;
+
+    @Mock
+    ItemRepository itemRepository;
+
+    @Mock
+    ObjectMapper objectMapper;
 
     @Mock
     OrderRepository orderRepository;
@@ -49,6 +63,18 @@ class PlaceOrderTest {
                 });
     }
 
+    private void itemRepositoryReturnsVisibleItem(Status status) {
+        when(itemRepository.findById(any()))
+                .thenAnswer(invocation -> Optional.of(new ItemDomain(
+                        invocation.<Long>getArgument(0),
+                        "CheeseBurger",
+                        2.50,
+                        "Very accurate description.",
+                        Category.Food,
+                        "Burger",
+                        status)));
+    }
+
     private void orderItemRepositoryReturnsInput() {
         when(orderItemRepository.save(any(OrderItemDomain.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
@@ -61,6 +87,7 @@ class PlaceOrderTest {
         OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
+        itemRepositoryReturnsVisibleItem(Status.Visible);
         orderRepositoryAssignsId();
         orderItemRepositoryReturnsInput();
 
@@ -79,6 +106,7 @@ class PlaceOrderTest {
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
         ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
 
+        itemRepositoryReturnsVisibleItem(Status.Visible);
         orderRepositoryAssignsId();
         orderItemRepositoryReturnsInput();
 
@@ -105,6 +133,7 @@ class PlaceOrderTest {
                 new CreateOrderItem(7L));
         ArgumentCaptor<OrderItemDomain> captor = ArgumentCaptor.forClass(OrderItemDomain.class);
 
+        itemRepositoryReturnsVisibleItem(Status.Visible);
         orderRepositoryAssignsId();
         orderItemRepositoryReturnsInput();
 
@@ -131,6 +160,7 @@ class PlaceOrderTest {
         OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
+        itemRepositoryReturnsVisibleItem(Status.Visible);
         orderRepositoryAssignsId();
         orderItemRepositoryReturnsInput();
 
@@ -141,6 +171,45 @@ class PlaceOrderTest {
         InOrder inOrder = inOrder(orderRepository, orderItemRepository);
         inOrder.verify(orderRepository).save(any(OrderDomain.class));
         inOrder.verify(orderItemRepository).save(any(OrderItemDomain.class));
+    }
+
+    @Test
+    void placeOrder_shouldSaveTotalOfQuantityTimesUnitPrice()
+    {
+        // Arrange: 2 x 2.50 + 1 x 2.50
+        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
+        List<CreateOrderItem> items = List.of(
+                new CreateOrderItem(12L, 2, null, null),
+                new CreateOrderItem(7L));
+        ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
+
+        itemRepositoryReturnsVisibleItem(Status.Visible);
+        orderRepositoryAssignsId();
+        orderItemRepositoryReturnsInput();
+
+        // Act
+        service.createOrder(order, items);
+
+        // Assert
+        verify(orderRepository).save(captor.capture());
+        assertEquals(0, new BigDecimal("7.50").compareTo(captor.getValue().getTotal()));
+    }
+
+    @Test
+    void placeOrder_shouldThrowAndSaveNothing_whenItemIsNotVisible()
+    {
+        // Arrange
+        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
+        List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
+
+        itemRepositoryReturnsVisibleItem(Status.Archived);
+
+        // Act + Assert
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class,
+                () -> service.createOrder(order, items));
+
+        assertEquals("Item is not available", ex.getMessage());
+        verifyNoInteractions(orderRepository, orderItemRepository);
     }
 
     @Test
@@ -204,16 +273,44 @@ class PlaceOrderTest {
     }
 
     @Test
-    void placeOrder_shouldThrowAndSaveNothing_whenCreatedAtIsNull()
+    void placeOrder_shouldAssignNextOrderNumberOfTheDay_whenOrderNumberIsNull()
+    {
+        // Arrange: 7 orders already exist today
+        OrderDTO order = new OrderDTO(4L, null, LocalDate.now());
+        List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
+        ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
+
+        itemRepositoryReturnsVisibleItem(Status.Visible);
+        when(orderRepository.findLastOrderNumber(LocalDate.now())).thenReturn(Optional.of(7L));
+        orderRepositoryAssignsId();
+        orderItemRepositoryReturnsInput();
+
+        // Act
+        service.createOrder(order, items);
+
+        // Assert
+        verify(orderRepository).save(captor.capture());
+        assertEquals(8L, captor.getValue().getOrderNumber());
+    }
+
+    @Test
+    void placeOrder_shouldStartAtOne_whenNoOrderExistsToday()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, 1023L, null);
+        OrderDTO order = new OrderDTO(4L, null, LocalDate.now());
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
+        ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
 
-        // Act + Assert
-        assertThrows(IllegalArgumentException.class,
-                () -> service.createOrder(order, items));
+        itemRepositoryReturnsVisibleItem(Status.Visible);
+        when(orderRepository.findLastOrderNumber(LocalDate.now())).thenReturn(Optional.empty());
+        orderRepositoryAssignsId();
+        orderItemRepositoryReturnsInput();
 
-        verifyNoInteractions(orderRepository, orderItemRepository);
+        // Act
+        service.createOrder(order, items);
+
+        // Assert
+        verify(orderRepository).save(captor.capture());
+        assertEquals(1L, captor.getValue().getOrderNumber());
     }
 }

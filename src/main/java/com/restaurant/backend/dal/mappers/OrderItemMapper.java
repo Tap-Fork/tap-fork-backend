@@ -14,7 +14,11 @@ public class OrderItemMapper {
                 entity.getId(),
                 entity.getOrderId(),
                 entity.getItemId(),
-                entity.getStatus()
+                entity.getStatus(),
+                entity.getQuantity(),
+                entity.getUnitPrice(),
+                entity.getChoices(),
+                entity.getRemovedIngredients()
         );
     }
 
@@ -23,7 +27,11 @@ public class OrderItemMapper {
                 domain.getId(),
                 domain.getOrderId(),
                 domain.getItemId(),
-                domain.getStatus()
+                domain.getStatus(),
+                domain.getQuantity(),
+                domain.getUnitPrice(),
+                domain.getChoices(),
+                domain.getRemovedIngredients()
         );
     }
 }

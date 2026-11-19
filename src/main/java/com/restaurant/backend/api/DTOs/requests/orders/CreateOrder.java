@@ -8,7 +8,7 @@ import java.util.List;
 
 public record CreateOrder(
         @NotNull Long tableId,
-        @NotNull Long orderNumber,
+        Long orderNumber,
         @NotEmpty List<@Valid CreateOrderItem> items
 ) {
 }

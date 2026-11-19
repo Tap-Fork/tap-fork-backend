@@ -9,6 +9,9 @@ import com.restaurant.backend.dal.mappers.OrderMapper;
 import com.restaurant.backend.dal.models.Order;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
+import java.util.Optional;
+
 @Repository
 public class OrderRepositoryImpl implements OrderRepository {
 
@@ -21,6 +24,12 @@ public class OrderRepositoryImpl implements OrderRepository {
     }
 
     @Override
+    public Optional<Long> findLastOrderNumber(LocalDate date) {
+        return jpaOrderRepository.findTopByCreatedAtOrderByOrderNumberDesc(date)
+                .map(Order::getOrderNumber);
+    }
+
+    @Override
     public OrderDomain save(OrderDomain order) {
 
         Order entity = orderMapper.toEntity(order);
@@ -28,5 +37,11 @@ public class OrderRepositoryImpl implements OrderRepository {
         Order saved = jpaOrderRepository.save(entity);
 
         return orderMapper.toDomain(saved);
+    }
+
+    @Override
+    public Optional<OrderDomain> findById(Long id) {
+        return jpaOrderRepository.findById(id)
+                .map(orderMapper::toDomain);
     }
 }

@@ -46,6 +46,11 @@ public class ItemController {
     public ResponseEntity<List<GetItemResponse>> allAvailable() {
         return ResponseEntity.ok(itemService.getAllAvailableItems());
     }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getItem(@PathVariable Long id) {
+        return itemService.getItemById(id);
+    }
     
     @DeleteMapping("/{id}")
     public ResponseEntity<?> softDeleteItem(@PathVariable Long id)
@@ -56,7 +61,7 @@ public class ItemController {
     @PutMapping("/{id}")
     public ResponseEntity<?> updateItem(
             @PathVariable Long id,
-            @RequestBody UpdateItemRequest request) {
+            @Valid @RequestBody UpdateItemRequest request) {
 
         ItemDTO dto = new ItemDTO(
                 request.name(),
