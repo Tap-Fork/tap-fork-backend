@@ -3,8 +3,8 @@ package com.restaurant.backend.bll.domains;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Date;
-import java.util.List;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class OrderDomain {
     @Getter
@@ -18,40 +18,32 @@ public class OrderDomain {
     private Long orderNumber;
     @Getter
     @Setter
-    private Date createdAt;
+    private LocalDate createdAt;
     @Getter
     @Setter
-    private List<OrderItemDomain> items;
+    private BigDecimal total;
 
-    public OrderDomain(Long id, Long tableId, Long orderNumber, Date createdAt, List<OrderItemDomain> items)
+    public OrderDomain(Long id, Long tableId, Long orderNumber, LocalDate createdAt, BigDecimal total)
     {
         this.id = id;
         this.tableId = tableId;
         this.orderNumber = orderNumber;
         this.createdAt = createdAt;
-        this.items = items;
+        this.total = total;
     }
 
-    public OrderDomain(Long tableId, Long orderNumber, Date createdAt, List<OrderItemDomain> items)
+    public OrderDomain(Long tableId, Long orderNumber, LocalDate createdAt, BigDecimal total)
     {
-        this.tableId = tableId;
-        this.orderNumber = orderNumber;
-        this.createdAt = createdAt;
-        this.items = items;
+        this(null, tableId, orderNumber, createdAt, total);
     }
 
-    public OrderDomain(Long id, Long tableId, Long orderNumber, Date createdAt)
+    public OrderDomain(Long id, Long tableId, Long orderNumber, LocalDate createdAt)
     {
-        this.id = id;
-        this.tableId = tableId;
-        this.orderNumber = orderNumber;
-        this.createdAt = createdAt;
+        this(id, tableId, orderNumber, createdAt, null);
     }
 
-    public OrderDomain(Long tableId, Long orderNumber, Date createdAt)
+    public OrderDomain(Long tableId, Long orderNumber, LocalDate createdAt)
     {
-        this.tableId = tableId;
-        this.orderNumber = orderNumber;
-        this.createdAt = createdAt;
+        this(null, tableId, orderNumber, createdAt, null);
     }
 }

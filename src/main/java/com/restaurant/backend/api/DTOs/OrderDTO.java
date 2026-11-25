@@ -1,13 +1,11 @@
 package com.restaurant.backend.api.DTOs;
 
-import java.util.Date;
-import java.util.List;
+import java.time.LocalDate;
 
 public record OrderDTO (
         Long tableId,
         Long orderNumber,
-        Date createdAt,
-        List<OrderItemDTO> items
+        LocalDate createdAt
 ) {
 
 }

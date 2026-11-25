@@ -10,6 +10,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
+import java.time.LocalDate;
+import java.util.Optional;
+
 public interface JpaOrderRepository extends JpaRepository<Order, Long> {
     Optional<Order> findByOrderNumberAndCreatedAt(Long orderNumber, Date createdAt);
 
@@ -25,4 +28,6 @@ public interface JpaOrderRepository extends JpaRepository<Order, Long> {
             @Param("startDate") Date startDate,
             @Param("endDate") Date endDate
     );
+    Optional<Order> findTopByCreatedAtOrderByOrderNumberDesc(LocalDate createdAt);
+
 }

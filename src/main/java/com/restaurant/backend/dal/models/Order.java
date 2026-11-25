@@ -3,11 +3,13 @@ package com.restaurant.backend.dal.models;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import java.math.BigDecimal;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
-@Table(name = "order")
+@Table(name = "orders")
 public class Order {
     @Id
     @Getter
@@ -27,7 +29,12 @@ public class Order {
     @Getter
     @Setter
     @Column(name = "createdAt")
-    private Date createdAt;
+    private LocalDate createdAt;
+
+    @Getter
+    @Setter
+    @Column(name = "total", precision = 10, scale = 2, nullable = false)
+    private BigDecimal total;
 
     public Order() {
     }
@@ -36,18 +43,20 @@ public class Order {
             Long id,
             Long tableId,
             Long orderNumber,
-            Date createdAt
+            LocalDate createdAt,
+            BigDecimal total
     ) {
         this.id = id;
         this.tableId = tableId;
         this.orderNumber = orderNumber;
         this.createdAt = createdAt;
+        this.total = total;
     }
 
     public Order(
             Long tableId,
             Long orderNumber,
-            Date createdAt
+            LocalDate createdAt
     ) {
         this.tableId = tableId;
         this.orderNumber = orderNumber;

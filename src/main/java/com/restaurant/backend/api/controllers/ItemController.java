@@ -52,6 +52,11 @@ public class ItemController {
     public ResponseEntity<List<GetAllItemsResponse>> getAllItems() {
         return ResponseEntity.ok(itemService.getAllItems());
     }
+        
+    @GetMapping("/{id}")
+    public ResponseEntity<?> getItem(@PathVariable Long id) {
+        return itemService.getItemById(id);
+    }
     
     @DeleteMapping("/{id}")
     public ResponseEntity<?> softDeleteItem(@PathVariable Long id)
