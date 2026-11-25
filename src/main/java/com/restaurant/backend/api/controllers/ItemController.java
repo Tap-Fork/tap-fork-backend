@@ -5,6 +5,7 @@ import com.restaurant.backend.api.DTOs.requests.items.CreateItemRequest;
 import com.restaurant.backend.api.DTOs.requests.items.UpdateItemRequest;
 import com.restaurant.backend.api.DTOs.responses.GetAllItemsResponse;
 import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.services.ItemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -51,6 +52,13 @@ public class ItemController {
     @GetMapping // for employees
     public ResponseEntity<List<GetAllItemsResponse>> getAllItems() {
         return ResponseEntity.ok(itemService.getAllItems());
+    }
+
+    @GetMapping("/{id}") // for customers
+    public ResponseEntity<ItemDTO> getItemById(@PathVariable Long id) {
+        ItemDomain domain = itemService.getItemById(id);
+        ItemDTO dto = new ItemDTO(domain);
+        return ResponseEntity.ok(dto);
     }
     
     @DeleteMapping("/{id}")

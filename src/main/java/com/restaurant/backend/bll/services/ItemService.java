@@ -5,6 +5,7 @@ import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
 import com.restaurant.backend.api.DTOs.responses.GetAllItemsResponse;
 import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.enums.Status;
+import com.restaurant.backend.bll.exceptions.ItemNotFoundException;
 import com.restaurant.backend.dal.interfaces.ItemRepository;
 import com.restaurant.backend.dal.interfaces.JpaItemRepository;
 import com.restaurant.backend.dal.models.Item;
@@ -86,6 +87,11 @@ public class ItemService {
                         item.getStatus()
                 ))
                 .toList();
+    }
+
+    public ItemDomain getItemById(Long id) {
+        return itemRepository.findById(id).orElseThrow(() ->
+                new ItemNotFoundException("Item not found."));
     }
 
     public ResponseEntity<?> SoftDeleteItem(Long id) {

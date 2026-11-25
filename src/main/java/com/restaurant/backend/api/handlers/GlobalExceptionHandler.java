@@ -1,6 +1,7 @@
 package com.restaurant.backend.api.handlers;
 
 import com.restaurant.backend.api.DTOs.ApiMessage;
+import com.restaurant.backend.bll.exceptions.ItemNotFoundException;
 import org.springframework.context.support.DefaultMessageSourceResolvable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -31,5 +32,12 @@ public class GlobalExceptionHandler {
                         "Validation failed.",
                         errors
                 ));
+    }
+
+    @ExceptionHandler(ItemNotFoundException.class)
+    public ResponseEntity<?> handleNotFound(ItemNotFoundException ex) {
+        return ResponseEntity
+                .status(404)
+                .body(ex);
     }
 }
