@@ -29,8 +29,8 @@ public class OrderRepositoryImpl implements OrderRepository {
 
     @Override
     public BigDecimal calculateRevenueBetweenDates(
-            Date startDate,
-            Date endDate
+            LocalDate startDate,
+            LocalDate endDate
     ) {
         return jpaOrderRepository.calculateRevenueBetweenDates(
                 startDate,
@@ -43,6 +43,14 @@ public class OrderRepositoryImpl implements OrderRepository {
                 .map(Order::getOrderNumber);
     }
 
+    @Override
+    public Optional<OrderDomain> findOrderByOrderNumberAndCreatedAt(
+            Long orderNumber, LocalDate createdAt) {
+
+        return jpaOrderRepository
+                .findByOrderNumberAndCreatedAt(orderNumber, createdAt)
+                .map(orderMapper::toDomain);
+    }
     @Override
     public OrderDomain save(OrderDomain order) {
 

@@ -7,26 +7,23 @@ import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.util.Date;
-import java.util.List;
 import java.util.Optional;
 
 import java.time.LocalDate;
-import java.util.Optional;
 
 public interface JpaOrderRepository extends JpaRepository<Order, Long> {
-    Optional<Order> findByOrderNumberAndCreatedAt(Long orderNumber, Date createdAt);
+    Optional<Order> findByOrderNumberAndCreatedAt(Long orderNumber, LocalDate createdAt);
 
     @Query("""
-    SELECT SUM(i.price * oi.quantity)
+    SELECT COALESCE(SUM(oi.unitPrice * oi.quantity), 0)
     FROM OrderItem oi
-    JOIN oi.order o
-    JOIN oi.item i
+    JOIN Order o ON oi.orderId = o.id
     WHERE o.createdAt >= :startDate
-      AND o.createdAt < :endDate
-""")
+    AND o.createdAt < :endDate
+    """)
     BigDecimal calculateRevenueBetweenDates(
-            @Param("startDate") Date startDate,
-            @Param("endDate") Date endDate
+            @Param("startDate") LocalDate startDate,
+            @Param("endDate") LocalDate endDate
     );
     Optional<Order> findTopByCreatedAtOrderByOrderNumberDesc(LocalDate createdAt);
 

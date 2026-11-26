@@ -23,7 +23,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
-import java.util.Date;
+import java.time.LocalDate;
 
 @Service
 public class OrderService {
@@ -32,16 +32,18 @@ public class OrderService {
     private final ObjectMapper objectMapper;
     private final OrderRepository orderRepository;
     private final OrderItemRepository orderItemRepository;
+    private final OrderDomainDTOMapper orderDomainDTOMapper;
 
-    public OrderService(ItemRepository itemRepository, ObjectMapper objectMapper, OrderRepository orderRepository, OrderItemRepository orderItemRepository) {
+    public OrderService(ItemRepository itemRepository, ObjectMapper objectMapper, OrderRepository orderRepository, OrderItemRepository orderItemRepository, OrderDomainDTOMapper orderDomainDTOMapper) {
         this.itemRepository = itemRepository;
         this.objectMapper = objectMapper;
         this.orderRepository = orderRepository;
         this.orderItemRepository = orderItemRepository;
+        this.orderDomainDTOMapper = orderDomainDTOMapper;
     }
 
     public ResponseEntity<?> getOrderByOrderNumber(Long orderNumber) {
-        Date today = new Date();
+        LocalDate today = LocalDate.now();
         OrderDomain order;
         try {
             order = orderRepository.findOrderByOrderNumberAndCreatedAt(orderNumber, today)
@@ -72,11 +74,13 @@ public class OrderService {
         }
         order.setItems(items);
         
-        OrderDTO orderDTO = mapper.toDTO(order);
+        OrderDTO orderDTO = orderDomainDTOMapper.toDTO(order);
         int status = 200;
         return ResponseEntity
                 .status(status)
                 .body(new ApiMessage(status, "Order successfully got", orderDTO));
+    }
+    
     private void validateOrder(OrderDTO orderdto) {
         if (orderdto.tableId() == null || orderdto.tableId() < 0) {
             throw new IllegalArgumentException("Invalid Table ID");
@@ -154,23 +158,6 @@ public class OrderService {
             orderItem.setOrderId(saved.getId());
             orderItemRepository.save(orderItem);
         }
-
-        return saved.getId();
-    }
-
-    public Long createOrderItem(Long orderId, CreateOrderItem dto) {
-
-        ItemDomain menuItem = findOrderableItem(dto.itemId());
-
-        OrderItemDomain saved = orderItemRepository.save(new OrderItemDomain(
-                orderId,
-                dto.itemId(),
-                OrderItemStatus.Ordered,
-                dto.quantity(),
-                BigDecimal.valueOf(menuItem.getPrice()),
-                toJson(dto.choices()),
-                toJson(dto.removedIngredients())
-        ));
 
         return saved.getId();
     }

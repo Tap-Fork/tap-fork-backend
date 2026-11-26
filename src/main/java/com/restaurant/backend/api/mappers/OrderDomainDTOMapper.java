@@ -2,38 +2,49 @@ package com.restaurant.backend.api.mappers;
 
 import com.restaurant.backend.api.DTOs.OrderDTO;
 import com.restaurant.backend.api.DTOs.OrderItemDTO;
-import com.restaurant.backend.api.mappers.OrderItemDomainDTOMapper;
 import com.restaurant.backend.bll.domains.OrderDomain;
 import com.restaurant.backend.bll.domains.OrderItemDomain;
+import org.springframework.stereotype.Component;
 
-import java.util.Collections;
+import java.math.BigDecimal;
 import java.util.List;
 
+@Component
 public class OrderDomainDTOMapper {
 
-    private OrderItemDomainDTOMapper orderItemMapper = new OrderItemDomainDTOMapper();
+    private final OrderItemDomainDTOMapper orderItemMapper =
+            new OrderItemDomainDTOMapper();
 
     public OrderDomain toDomain(OrderDTO dto) {
-        List<OrderItemDomain> items = orderItemMapper.listToDomain(dto.items());
-        return new OrderDomain(
+
+        List<OrderItemDomain> items = dto.items() == null
+                ? List.of()
+                : orderItemMapper.listToDomain(dto.items());
+
+        OrderDomain order = new OrderDomain(
                 dto.tableId(),
                 dto.orderNumber(),
                 dto.createdAt(),
-                items
+                BigDecimal.ZERO
         );
+
+        order.setItems(items);
+
+        return order;
     }
 
     public List<OrderDomain> listToDomain(List<OrderDTO> dtos) {
-        List<OrderDomain> domains = new java.util.ArrayList<>(Collections.emptyList());
-        for (OrderDTO dto : dtos)
-        {
-            domains.add(toDomain(dto));
-        }
-        return domains;
+        return dtos.stream()
+                .map(this::toDomain)
+                .toList();
     }
 
     public OrderDTO toDTO(OrderDomain domain) {
-        List<OrderItemDTO> items = orderItemMapper.listToDTO(domain.getItems());
+
+        List<OrderItemDTO> items = domain.getItems() == null
+                ? List.of()
+                : orderItemMapper.listToDTO(domain.getItems());
+
         return new OrderDTO(
                 domain.getTableId(),
                 domain.getOrderNumber(),
@@ -43,11 +54,8 @@ public class OrderDomainDTOMapper {
     }
 
     public List<OrderDTO> listToDTO(List<OrderDomain> domains) {
-        List<OrderDTO> dtos = new java.util.ArrayList<>(Collections.emptyList());
-        for (OrderDomain domain : domains)
-        {
-            dtos.add(toDTO(domain));
-        }
-        return dtos;
+        return domains.stream()
+                .map(this::toDTO)
+                .toList();
     }
 }

@@ -25,11 +25,9 @@ public class OrderItemDomain {
     @Getter
     @Setter
     private BigDecimal unitPrice;
-    /** JSON-serialised Map&lt;String, String&gt; */
     @Getter
     @Setter
     private String choices;
-    /** JSON-serialised List&lt;String&gt; */
     @Getter
     @Setter
     private String removedIngredients;
@@ -49,5 +47,8 @@ public class OrderItemDomain {
     public OrderItemDomain(Long orderId, Long itemId, OrderItemStatus status, Integer quantity, BigDecimal unitPrice, String choices, String removedIngredients)
     {
         this(null, orderId, itemId, status, quantity, unitPrice, choices, removedIngredients);
+    }
+
+    public OrderItemDomain(long l, long l1, long l2, OrderItemStatus orderItemStatus) {
     }
 }

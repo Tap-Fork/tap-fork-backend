@@ -51,11 +51,11 @@ public class RevenueService {
             );
         }
 
-            Date start = Date.from(
+            LocalDate start = LocalDate.from(
                 startDate.atStartOfDay(zone).toInstant()
         );
 
-        Date end = Date.from(
+        LocalDate end = LocalDate.from(
                 endDate.atStartOfDay(zone).toInstant()
         );
 

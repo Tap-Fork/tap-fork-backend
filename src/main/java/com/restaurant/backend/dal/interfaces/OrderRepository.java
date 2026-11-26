@@ -16,10 +16,10 @@ public interface OrderRepository {
 
     Optional<Long> findLastOrderNumber(LocalDate date);
 
-        Optional<OrderDomain> findOrderByOrderNumberAndCreatedAt(Long orderNumber, Date createdAt);
+        Optional<OrderDomain> findOrderByOrderNumberAndCreatedAt(Long orderNumber, LocalDate createdAt);
 
     BigDecimal calculateRevenueBetweenDates(
-            Date startDate,
-            Date endDate
-    )
+            LocalDate startDate,
+            LocalDate endDate
+    );
 }

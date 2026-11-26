@@ -1,10 +1,12 @@
 package com.restaurant.backend.bll.domains;
 
+import com.restaurant.backend.dal.models.OrderItem;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public class OrderDomain {
     @Getter
@@ -22,6 +24,10 @@ public class OrderDomain {
     @Getter
     @Setter
     private BigDecimal total;
+    @Getter
+    @Setter
+    private List<OrderItemDomain> items;
+
 
     public OrderDomain(Long id, Long tableId, Long orderNumber, LocalDate createdAt, BigDecimal total)
     {
