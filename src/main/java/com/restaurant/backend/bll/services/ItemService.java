@@ -77,6 +77,7 @@ public class ItemService {
     public List<GetAllItemsResponse> getAllItems() {
         return itemRepository.findAll()
                 .stream()
+                .filter(item -> item.getStatus() != Status.Archived)
                 .map(item -> new GetAllItemsResponse(
                         item.getId(),
                         item.getName(),
