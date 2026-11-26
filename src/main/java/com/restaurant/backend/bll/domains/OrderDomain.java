@@ -7,6 +7,12 @@ import lombok.Setter;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.Date;
+import com.restaurant.backend.dal.models.OrderItem;
+import lombok.Getter;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 public class OrderDomain {
@@ -25,11 +31,12 @@ public class OrderDomain {
     @Getter
     @Setter
     private LocalDate createdAt;
-
+    @Getter
+    @Setter
+    private BigDecimal total;
     @Getter
     @Setter
     private List<OrderItemDomain> items;
-
     @Getter
     @Setter
     private OrderItemStatus status;
@@ -55,25 +62,21 @@ public class OrderDomain {
     }
 
     public OrderDomain(Long tableId, Long orderNumber, LocalDate createdAt, List<OrderItemDomain> items)
+        this.total = total;
+    }
+
+    public OrderDomain(Long tableId, Long orderNumber, LocalDate createdAt, BigDecimal total)
     {
-        this.tableId = tableId;
-        this.orderNumber = orderNumber;
-        this.createdAt = createdAt;
-        this.items = items;
+        this(null, tableId, orderNumber, createdAt, total);
     }
 
     public OrderDomain(Long id, Long tableId, Long orderNumber, LocalDate createdAt)
     {
-        this.id = id;
-        this.tableId = tableId;
-        this.orderNumber = orderNumber;
-        this.createdAt = createdAt;
+        this(id, tableId, orderNumber, createdAt, null);
     }
 
     public OrderDomain(Long tableId, Long orderNumber, LocalDate createdAt)
     {
-        this.tableId = tableId;
-        this.orderNumber = orderNumber;
-        this.createdAt = createdAt;
+        this(null, tableId, orderNumber, createdAt, null);
     }
 }

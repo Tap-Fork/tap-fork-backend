@@ -11,7 +11,11 @@ public class OrderItemDomainDTOMapper {
         return new OrderItemDomain(
                 dto.orderId(),
                 dto.itemId(),
-                dto.status()
+                dto.status(),
+                dto.quantity(),
+                dto.unitPrice(),
+                null,
+                null
         );
     }
 
@@ -28,7 +32,9 @@ public class OrderItemDomainDTOMapper {
         return new OrderItemDTO(
                 domain.getOrderId(),
                 domain.getItemId(),
-                domain.getStatus()
+                domain.getStatus(),
+                domain.getQuantity(),
+                domain.getUnitPrice()
         );
     }
 

@@ -2,19 +2,20 @@ package com.restaurant.backend.dal.mappers;
 
 import com.restaurant.backend.bll.domains.OrderDomain;
 import com.restaurant.backend.dal.models.Order;
+import org.springframework.stereotype.Component;
 
 import java.util.Collections;
 import java.util.List;
 
+@Component
 public class OrderMapper {
-    // Constructor
-    public OrderDomain toDomain(Order order) {
+    public OrderDomain toDomain(Order entity) {
         return new OrderDomain(
-                order.getId(),
-                order.getTableId(),
-                order.getOrderNumber(),
-                order.getCreatedAt(),
-                order.getStatus()
+                entity.getId(),
+                entity.getTableId(),
+                entity.getOrderNumber(),
+                entity.getCreatedAt(),
+                entity.getTotal()
         );
     }
 
@@ -36,6 +37,7 @@ public class OrderMapper {
                 domain.getOrderNumber(),
                 domain.getCreatedAt(),
                 domain.getStatus()
+                domain.getTotal()
         );
     }
 

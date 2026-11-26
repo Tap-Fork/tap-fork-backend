@@ -4,6 +4,7 @@ import com.restaurant.backend.bll.enums.OrderItemStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import java.math.BigDecimal;
 
 import java.time.LocalDate;
 import java.util.Date;
@@ -33,6 +34,11 @@ public class Order {
 
     @Getter
     @Setter
+    @Column(name = "total", precision = 10, scale = 2, nullable = false)
+    private BigDecimal total;
+
+    @Getter
+    @Setter
     @Enumerated(EnumType.STRING)
     private OrderItemStatus status = OrderItemStatus.Ordered;
 
@@ -47,12 +53,14 @@ public class Order {
             Long orderNumber,
             LocalDate createdAt,
             OrderItemStatus status
+            BigDecimal total
     ) {
         this.id = id;
         this.tableId = tableId;
         this.orderNumber = orderNumber;
         this.createdAt = createdAt;
         this.status = status;
+        this.total = total;
     }
 
     // Constructor
