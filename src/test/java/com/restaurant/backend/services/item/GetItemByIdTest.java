@@ -1,6 +1,8 @@
+
 package com.restaurant.backend.services.item;
 
 import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.api.DTOs.ApiMessage;
 import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.Status;
@@ -12,17 +14,16 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.ResponseEntity;
 
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class GetItemByIdTest
+class GetItemByIdTest {
 
-{
     @Mock
     private ItemRepository itemRepository;
 
@@ -46,24 +47,39 @@ public class GetItemByIdTest
                 .thenReturn(Optional.of(expected));
 
         // Act
-        ItemDomain actual = service.getItemById(expected.getId());
+        ResponseEntity<?> response =
+                service.getItemById(expected.getId());
 
         // Assert
-        assertEquals(expected, actual);
+        assertEquals(200, response.getStatusCode().value());
+        assertNotNull(response.getBody());
+
+        GetItemResponse actual =
+                (GetItemResponse) response.getBody();
+
+        assertEquals("Margherita Pizza", actual.name());
+        assertEquals(12.50, actual.price());
+        assertEquals(Category.Food, actual.category());
+
+        verify(itemRepository, times(1))
+                .findById(expected.getId());
     }
 
     @Test
-    void getItemById_ShouldThrowError_whenNoItemIsFound() {
+    void getItemById_ShouldReturn404_whenNoItemIsFound() {
         // Arrange
         Long id = 1L;
 
         when(itemRepository.findById(id))
                 .thenReturn(Optional.empty());
 
-        // Act & Assert
-        assertThrows(
-                ItemNotFoundException.class,
-                () -> service.getItemById(id)
-        );
+        // Act
+        ResponseEntity<?> actual = service.getItemById(id);
+
+        // Assert
+        assertEquals(404, actual.getStatusCode().value());
+
+        verify(itemRepository, times(1))
+                .findById(id);
     }
 }

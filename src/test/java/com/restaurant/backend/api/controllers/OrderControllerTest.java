@@ -84,7 +84,6 @@ class OrderControllerTest {
 
         OrderDTO order = orderCaptor.getValue();
         assertEquals(4L, order.tableId());
-        assertEquals(1023L, order.orderNumber());
         assertEquals(LocalDate.now(), order.createdAt());
 
         assertEquals(List.of(12L, 7L),

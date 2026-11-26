@@ -43,7 +43,6 @@ public class OrderController {
 
         OrderDTO orderDTO = new OrderDTO(
                 createOrder.tableId(),
-                createOrder.orderNumber(),
                 LocalDate.now(),
                 OrderItemStatus.Ordered
         );

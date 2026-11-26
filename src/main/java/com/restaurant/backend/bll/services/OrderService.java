@@ -112,20 +112,7 @@ public class OrderService {
                 .status(code)
                 .body(new ApiMessage(code, "Order status successfully updated", order));
     }
-    
-    private void validateOrder(OrderDTO orderdto) {
-        if (orderdto.tableId() == null || orderdto.tableId() < 0) {
-            throw new IllegalArgumentException("Invalid Table ID");
-        }
 
-        if (orderdto.orderNumber() != null && orderdto.orderNumber() < 0) {
-            throw new IllegalArgumentException("Invalid Order Number");
-        }
-
-        if (orderdto.createdAt() == null) {
-            throw new IllegalArgumentException("Created date cannot be empty");
-        }
-    }
 
     private String toJson(Object value) {
         if (value == null) {
@@ -151,7 +138,6 @@ public class OrderService {
     @Transactional
     public Long createOrder(OrderDTO dto, List<CreateOrderItem> items) {
 
-        validateOrder(dto);
 
         if (items == null || items.isEmpty()) {
             throw new IllegalArgumentException("An order needs at least one item");
@@ -178,9 +164,9 @@ public class OrderService {
             ));
         }
 
-        Long orderNumber = dto.orderNumber() != null
-                ? dto.orderNumber()
-                : orderRepository.findLastOrderNumber(dto.createdAt()).orElse(0L) + 1;
+        Long orderNumber = orderRepository
+                .findLastOrderNumber(dto.createdAt())
+                .orElse(0L) + 1;
 
         OrderDomain saved = orderRepository.save(
                 new OrderDomain(dto.tableId(), orderNumber, dto.createdAt(), total)

@@ -23,7 +23,7 @@ public class OrderDomainDTOMapper {
 
         OrderDomain order = new OrderDomain(
                 dto.tableId(),
-                dto.orderNumber(),
+                null,
                 dto.createdAt(),
                 BigDecimal.ZERO
         );
@@ -47,7 +47,6 @@ public class OrderDomainDTOMapper {
 
         return new OrderDTO(
                 domain.getTableId(),
-                domain.getOrderNumber(),
                 domain.getCreatedAt(),
                 domain.getStatus(),
                 items
