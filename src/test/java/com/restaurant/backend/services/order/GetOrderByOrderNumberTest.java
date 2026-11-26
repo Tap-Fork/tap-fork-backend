@@ -17,6 +17,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.ResponseEntity;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -60,7 +61,7 @@ public class GetOrderByOrderNumberTest {
                 1L,
                 2L,
                 23L,
-                new Date()
+                LocalDate.now()
         );
 
         order = orderWithoutItems;
@@ -79,7 +80,7 @@ public class GetOrderByOrderNumberTest {
                 .status(status)
                 .body(new ApiMessage(status, "Order successfully got", orderDTO));
 
-        when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(Date.class)))
+        when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class)))
                 .thenReturn(Optional.of(orderWithoutItems));
 
         when(orderItemRepository.findByOrderId(order.getId()))
@@ -102,7 +103,7 @@ public class GetOrderByOrderNumberTest {
                 .status(status)
                 .body(new ApiMessage(status, "Failed to find Order", null));
 
-        when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(Date.class)))
+        when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class)))
                 .thenReturn(Optional.empty());
 
         // Act
@@ -124,7 +125,7 @@ public class GetOrderByOrderNumberTest {
 
         doThrow(new RuntimeException())
                 .when(repository)
-                .findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(Date.class));
+                .findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class));
 
         // Act
         ResponseEntity<?> actual = service.getOrderByOrderNumber(orderNumber);
@@ -143,7 +144,7 @@ public class GetOrderByOrderNumberTest {
                 .status(status)
                 .body(new ApiMessage(status, "Failed to connect to database", null));
 
-        when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(Date.class)))
+        when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class)))
                 .thenReturn(Optional.of(orderWithoutItems));
 
         doThrow(new RuntimeException())

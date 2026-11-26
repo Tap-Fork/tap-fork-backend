@@ -1,13 +1,15 @@
 package com.restaurant.backend.dal.models;
 
+import com.restaurant.backend.bll.enums.OrderItemStatus;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 @Entity
-@Table(name = "order")
+@Table(name = "orders")
 public class Order {
     @Id
     @Getter
@@ -27,27 +29,37 @@ public class Order {
     @Getter
     @Setter
     @Column(name = "createdAt")
-    private Date createdAt;
+    private LocalDate createdAt;
 
+    @Getter
+    @Setter
+    @Enumerated(EnumType.STRING)
+    private OrderItemStatus status = OrderItemStatus.Ordered;
+
+    // NoArgsConstructor
     public Order() {
     }
 
+    // AllArgsConstructor
     public Order(
             Long id,
             Long tableId,
             Long orderNumber,
-            Date createdAt
+            LocalDate createdAt,
+            OrderItemStatus status
     ) {
         this.id = id;
         this.tableId = tableId;
         this.orderNumber = orderNumber;
         this.createdAt = createdAt;
+        this.status = status;
     }
 
+    // Constructor
     public Order(
             Long tableId,
             Long orderNumber,
-            Date createdAt
+            LocalDate createdAt
     ) {
         this.tableId = tableId;
         this.orderNumber = orderNumber;

@@ -38,6 +38,7 @@ public class OrderDomainDTOMapper {
                 domain.getTableId(),
                 domain.getOrderNumber(),
                 domain.getCreatedAt(),
+                domain.getStatus(),
                 items
         );
     }
