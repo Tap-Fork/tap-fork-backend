@@ -55,10 +55,8 @@ public class ItemController {
     }
 
     @GetMapping("/{id}") // for customers
-    public ResponseEntity<ItemDTO> getItemById(@PathVariable Long id) {
-        ItemDomain domain = itemService.getItemById(id);
-        ItemDTO dto = new ItemDTO(domain);
-        return ResponseEntity.ok(dto);
+    public ResponseEntity<?> getItemById(@PathVariable Long id) {
+        return ResponseEntity.ok(itemService.getItemById(id));
     }
     
     @DeleteMapping("/{id}")

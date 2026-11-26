@@ -44,7 +44,9 @@ public class OrderController {
         OrderDTO orderDTO = new OrderDTO(
                 createOrder.tableId(),
                 createOrder.orderNumber(),
-                LocalDate.now());
+                LocalDate.now(),
+                OrderItemStatus.Ordered
+        );
 
         Long orderId = orderService.createOrder(orderDTO, createOrder.items());
 
@@ -54,6 +56,6 @@ public class OrderController {
     // Method
     @PatchMapping("/{orderNumber}/status")
     public ResponseEntity<?> editOrderStatus(@PathVariable Long orderNumber, @RequestParam OrderItemStatus orderItemStatus) {
-        return service.changeStatus(orderItemStatus, orderNumber);
+        return orderService.changeStatus(orderItemStatus, orderNumber);
     }
 }

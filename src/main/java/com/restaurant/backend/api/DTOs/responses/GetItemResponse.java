@@ -9,5 +9,6 @@ public record GetItemResponse(
         Double price,
         String description,
         Category category,
+        String subCategory,
         Status status
 ) { }

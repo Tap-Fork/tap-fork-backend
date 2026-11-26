@@ -95,14 +95,12 @@ public class OrderService {
                     .orElseThrow(() -> new OrderNotFoundException("Order not found"));
             order.setStatus(status);
             orderRepository.save(order);
-        }
-        catch (OrderNotFoundException ex) {
+        } catch (OrderNotFoundException ex) {
             int code = 404;
             return ResponseEntity
                     .status(code)
                     .body(new ApiMessage(code, "Failed to find Order", null));
-        }
-        catch (Exception ex) {
+        } catch (Exception ex) {
             int code = 500;
             return ResponseEntity
                     .status(code)
@@ -113,6 +111,7 @@ public class OrderService {
         return ResponseEntity
                 .status(code)
                 .body(new ApiMessage(code, "Order status successfully updated", order));
+    }
     
     private void validateOrder(OrderDTO orderdto) {
         if (orderdto.tableId() == null || orderdto.tableId() < 0) {

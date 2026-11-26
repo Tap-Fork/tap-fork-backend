@@ -54,6 +54,7 @@ public class ItemService {
                         item.getPrice(),
                         item.getDescription(),
                         item.getCategory(),
+                        item.getSubCategory(),
                         item.getStatus()
                 )))
                 .orElseGet(() -> ResponseEntity
@@ -88,6 +89,7 @@ public class ItemService {
                         item.getPrice(),
                         item.getDescription(),
                         item.getCategory(),
+                        item.getSubCategory(),
                         item.getStatus()
                 ))
                 .toList();
@@ -107,11 +109,6 @@ public class ItemService {
                         item.getStatus()
                 ))
                 .toList();
-    }
-
-    public ItemDomain getItemById(Long id) {
-        return itemRepository.findById(id).orElseThrow(() ->
-                new ItemNotFoundException("Item not found."));
     }
 
     public ResponseEntity<?> SoftDeleteItem(Long id) {

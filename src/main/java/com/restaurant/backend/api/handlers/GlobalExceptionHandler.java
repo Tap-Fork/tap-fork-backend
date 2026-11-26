@@ -40,7 +40,7 @@ public class GlobalExceptionHandler {
                 .status(404)
                 .body(ex);
     }
-}
+
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<ApiMessage> handleIllegalArgument(IllegalArgumentException ex) {
         int status = 400;
@@ -49,3 +49,4 @@ public class GlobalExceptionHandler {
                 .body(new ApiMessage(status, ex.getMessage(), null));
     }
 }
+

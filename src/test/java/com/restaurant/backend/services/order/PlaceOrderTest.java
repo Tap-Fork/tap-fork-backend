@@ -84,7 +84,7 @@ class PlaceOrderTest {
     void placeOrder_shouldReturnIdOfSavedOrder()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
         itemRepositoryReturnsVisibleItem(Status.Visible);
@@ -102,7 +102,7 @@ class PlaceOrderTest {
     void placeOrder_shouldSaveOrderWithTableIdOrderNumberAndToday()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
         ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
 
@@ -126,7 +126,7 @@ class PlaceOrderTest {
     void placeOrder_shouldSaveEveryItemWithSavedOrderIdAndStatusOrdered()
     {
         // Arrange: two of item 12 and one of item 7
-        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(
                 new CreateOrderItem(12L),
                 new CreateOrderItem(12L),
@@ -157,7 +157,7 @@ class PlaceOrderTest {
     void placeOrder_shouldSaveOrderBeforeItems()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
         itemRepositoryReturnsVisibleItem(Status.Visible);
@@ -177,7 +177,7 @@ class PlaceOrderTest {
     void placeOrder_shouldSaveTotalOfQuantityTimesUnitPrice()
     {
         // Arrange: 2 x 2.50 + 1 x 2.50
-        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(
                 new CreateOrderItem(12L, 2, null, null),
                 new CreateOrderItem(7L));
@@ -199,7 +199,7 @@ class PlaceOrderTest {
     void placeOrder_shouldThrowAndSaveNothing_whenItemIsNotVisible()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, 1023L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
         itemRepositoryReturnsVisibleItem(Status.Archived);
@@ -216,7 +216,7 @@ class PlaceOrderTest {
     void placeOrder_shouldThrowAndSaveNothing_whenTableIdIsNull()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(null, 1023L, LocalDate.now());
+        OrderDTO order = new OrderDTO(null, 1023L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
         // Act + Assert
@@ -231,7 +231,7 @@ class PlaceOrderTest {
     void placeOrder_shouldThrowAndSaveNothing_whenTableIdIsNegative()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(-1L, 1023L, LocalDate.now());
+        OrderDTO order = new OrderDTO(-1L, 1023L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
         // Act + Assert
@@ -246,7 +246,7 @@ class PlaceOrderTest {
     void placeOrder_shouldThrowAndSaveNothing_whenOrderNumberIsNull()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, null, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, null, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
         // Act + Assert
@@ -261,7 +261,7 @@ class PlaceOrderTest {
     void placeOrder_shouldThrowAndSaveNothing_whenOrderNumberIsNegative()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, -5L, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, -5L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
 
         // Act + Assert
@@ -276,7 +276,7 @@ class PlaceOrderTest {
     void placeOrder_shouldAssignNextOrderNumberOfTheDay_whenOrderNumberIsNull()
     {
         // Arrange: 7 orders already exist today
-        OrderDTO order = new OrderDTO(4L, null, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, null, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
         ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
 
@@ -297,7 +297,7 @@ class PlaceOrderTest {
     void placeOrder_shouldStartAtOne_whenNoOrderExistsToday()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, null, LocalDate.now());
+        OrderDTO order = new OrderDTO(4L, null, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
         ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
 

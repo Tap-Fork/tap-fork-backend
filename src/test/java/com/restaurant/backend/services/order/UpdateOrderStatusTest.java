@@ -14,6 +14,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.ResponseEntity;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -40,7 +41,7 @@ public class UpdateOrderStatusTest {
 
     @BeforeEach
     void setUp() {
-        order = new OrderDomain(1L, 2L, 23L, LocalDate.now(), OrderItemStatus.Ordered);
+        order = new OrderDomain(1L, 2L, 23L, LocalDate.now(),new BigDecimal(1) ,null , OrderItemStatus.Ordered);
     }
 
     @Test

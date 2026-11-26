@@ -9,13 +9,15 @@ public record OrderDTO(
         Long tableId,
         Long orderNumber,
         LocalDate createdAt,
+        OrderItemStatus status,
         List<OrderItemDTO> items
 ) {
     public OrderDTO(
             Long tableId,
             Long orderNumber,
-            LocalDate createdAt
+            LocalDate createdAt,
+            OrderItemStatus status
     ) {
-        this(tableId, orderNumber, createdAt, null);
+        this(tableId, orderNumber, createdAt, status, null);
     }
 }

@@ -19,48 +19,41 @@ import java.util.Optional;
 @Repository
 public class OrderRepositoryImpl implements OrderRepository {
 
-    // Constructor
-    public OrderRepositoryImpl(JpaOrderRepository jpaOrderRepository) {
-
     private final JpaOrderRepository jpaOrderRepository;
     private final OrderMapper orderMapper;
-
+    // Constructor
     public OrderRepositoryImpl(JpaOrderRepository jpaOrderRepository, OrderMapper orderMapper) {
-        this.jpaOrderRepository = jpaOrderRepository;
-        this.orderMapper = orderMapper;
-    }
+            this.jpaOrderRepository = jpaOrderRepository;
+            this.orderMapper = orderMapper;
+        }
 
-    // Method
-    @Override
-    public Optional<OrderDomain> findOrderByOrderNumberAndCreatedAt(Long orderNumber, LocalDate createdAt) {
-        return jpaOrderRepository.findByOrderNumberAndCreatedAt(orderNumber, createdAt)
-                .map(mapper::toDomain);
+        // Method
     @Override
     public BigDecimal calculateRevenueBetweenDates(
             LocalDate startDate,
-            LocalDate endDate
-    ) {
+            LocalDate endDate){
         return jpaOrderRepository.calculateRevenueBetweenDates(
                 startDate,
                 endDate
-        );
-    }
+                );
+            }
+
     @Override
-    public Optional<Long> findLastOrderNumber(LocalDate date) {
+    public Optional<Long> findLastOrderNumber (LocalDate date){
         return jpaOrderRepository.findTopByCreatedAtOrderByOrderNumberDesc(date)
                 .map(Order::getOrderNumber);
     }
-
     @Override
     public Optional<OrderDomain> findOrderByOrderNumberAndCreatedAt(
-            Long orderNumber, LocalDate createdAt) {
+            Long orderNumber, LocalDate createdAt){
 
         return jpaOrderRepository
                 .findByOrderNumberAndCreatedAt(orderNumber, createdAt)
                 .map(orderMapper::toDomain);
     }
+
     @Override
-    public OrderDomain save(OrderDomain order) {
+    public OrderDomain save(OrderDomain order){
 
         Order entity = orderMapper.toEntity(order);
 
@@ -70,17 +63,9 @@ public class OrderRepositoryImpl implements OrderRepository {
     }
 
     @Override
-    public Optional<OrderDomain> findById(Long id) {
+    public Optional<OrderDomain> findById (Long id){
         return jpaOrderRepository.findById(id)
                 .map(orderMapper::toDomain);
-    }
-
-    // Method
-    @Override
-    public OrderDomain save(OrderDomain order) {
-        Order entity = mapper.toEntity(order);
-        Order saved = jpaOrderRepository.save(entity);
-        return mapper.toDomain(saved);
     }
 }
 
