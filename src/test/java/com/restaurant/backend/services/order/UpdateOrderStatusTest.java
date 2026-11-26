@@ -47,7 +47,6 @@ public class UpdateOrderStatusTest {
     void changeStatus_shouldUpdateStatus_whenOrderExists() {
         // Arrange
         Long orderNumber = order.getOrderNumber();
-
         when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class)))
                 .thenReturn(Optional.of(order));
 
@@ -63,6 +62,50 @@ public class UpdateOrderStatusTest {
         assertEquals(expected, actual);
         assertEquals(OrderItemStatus.Ready, order.getStatus());
         verify(repository).save(order);
+    }
+
+    @Test
+    void changeStatus_shouldSetDelivered_whenOrderIsOrdered() {
+        // Arrange
+        Long orderNumber = order.getOrderNumber();
+
+        when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class)))
+                .thenReturn(Optional.of(order));
+
+        // Act
+        ResponseEntity<?> actual = service.changeStatus(OrderItemStatus.Delivered, orderNumber);
+
+        // Assert
+        int status = 200;
+        ResponseEntity<?> expected = ResponseEntity
+                .status(status)
+                .body(new ApiMessage(status, "Order status successfully updated", order));
+
+        assertEquals(expected, actual);
+        assertEquals(OrderItemStatus.Delivered, order.getStatus());
+        verify(repository).save(order);
+    }
+
+    @Test
+    void changeStatus_shouldReturn200_whenOrderIsAlreadyDelivered() {
+        // Arrange
+        Long orderNumber = order.getOrderNumber();
+        order.setStatus(OrderItemStatus.Delivered);
+
+        when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class)))
+                .thenReturn(Optional.of(order));
+
+        // Act
+        ResponseEntity<?> actual = service.changeStatus(OrderItemStatus.Delivered, orderNumber);
+
+        // Assert
+        int status = 200;
+        ResponseEntity<?> expected = ResponseEntity
+                .status(status)
+                .body(new ApiMessage(status, "Order status successfully updated", order));
+
+        assertEquals(expected, actual);
+        assertEquals(OrderItemStatus.Delivered, order.getStatus());
     }
 
     @Test
