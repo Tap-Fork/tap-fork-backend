@@ -23,7 +23,7 @@ public record UpdateItemRequest(
         @NotNull(message = "Category is required")
         Category category,
 
-        @NotBlank(message = "Subcategory is required")
+
         @Size(max = 100, message = "Subcategory cannot exceed 100 characters")
         String subCategory,
 

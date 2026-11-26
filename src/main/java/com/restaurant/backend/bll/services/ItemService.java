@@ -6,17 +6,16 @@ import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.enums.Status;
 import com.restaurant.backend.dal.interfaces.ItemRepository;
 import com.restaurant.backend.dal.interfaces.JpaItemRepository;
-import com.restaurant.backend.dal.models.Item;
 import org.springframework.stereotype.Service;
 import com.restaurant.backend.api.DTOs.ApiMessage;
 import org.springframework.http.ResponseEntity;
 import java.util.List;
 
+
 @Service
 public class ItemService {
 
     private final JpaItemRepository jpaItemRepository;
-
     private final ItemRepository itemRepository;
 
     public ItemService(JpaItemRepository jpaItemRepository, ItemRepository itemRepository) {
@@ -72,6 +71,7 @@ public class ItemService {
                         item.getPrice(),
                         item.getDescription(),
                         item.getCategory(),
+                        item.getSubCategory(),
                         item.getStatus()
                 ))
                 .toList();
@@ -133,5 +133,19 @@ public class ItemService {
         return ResponseEntity
                 .status(200)
                 .body(new ApiMessage(status, "Item successfully updated.", null));
+    }
+    public List<GetItemResponse> getItemsBySubCategory(String subCategory) {
+        return itemRepository.findDistinctBySubCategory(subCategory)
+            .stream()
+            .map(item -> new GetItemResponse(
+                    item.getName(),
+                    item.getPrice(),
+                    item.getDescription(),
+                    item.getCategory(),
+                    item.getSubCategory(),
+                    item.getStatus()
+            ))
+            .toList();
+
     }
 }

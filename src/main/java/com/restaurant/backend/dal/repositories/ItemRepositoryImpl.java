@@ -16,6 +16,8 @@ public class ItemRepositoryImpl implements ItemRepository {
 
     private final JpaItemRepository jpaItemRepository;
 
+
+
     private final ItemMapper itemMapper;
 
     public ItemRepositoryImpl(JpaItemRepository jpaItemRepository, ItemMapper itemMapper) {
@@ -50,5 +52,14 @@ public class ItemRepositoryImpl implements ItemRepository {
     public boolean existsById(Long id) {
         return jpaItemRepository.existsById(id);
     }
+
+    @Override
+    public List<ItemDomain> findDistinctBySubCategory(String subCategory){
+        return jpaItemRepository.findDistinctBySubCategory(subCategory)
+                .stream()
+                .map(itemMapper::ToDomain)
+                .toList();
+    }
+
 
 }

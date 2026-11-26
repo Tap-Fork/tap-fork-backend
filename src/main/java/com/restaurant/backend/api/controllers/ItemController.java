@@ -46,6 +46,11 @@ public class ItemController {
     public ResponseEntity<List<GetItemResponse>> allAvailable() {
         return ResponseEntity.ok(itemService.getAllAvailableItems());
     }
+
+    @GetMapping("/{subCategory}")
+    public ResponseEntity<List<GetItemResponse>> getItemsBySubCategory(@PathVariable String subCategory){
+        return ResponseEntity.ok(itemService.getItemsBySubCategory(subCategory));
+    }
     
     @DeleteMapping("/{id}")
     public ResponseEntity<?> softDeleteItem(@PathVariable Long id)
@@ -69,4 +74,6 @@ public class ItemController {
 
         return itemService.UpdateItem(dto, id);
     }
+
+
 }

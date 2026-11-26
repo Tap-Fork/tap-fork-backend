@@ -23,7 +23,7 @@ public class ItemDomain {
     private Category category;
     @Getter
     @Setter
-    private SubCategoryDomain subCategory;
+    private String subCategory;
     @Getter
     @Setter
     private Status status;
@@ -34,7 +34,7 @@ public class ItemDomain {
             Double price,
             String description,
             Category category,
-            SubCategoryDomain subCategory,
+            String subCategory,
             Status status
     ) {
             this.id = id;
@@ -51,7 +51,7 @@ public class ItemDomain {
             Double price,
             String description,
             Category category,
-            SubCategoryDomain subCategory,
+            String subCategory,
             Status status
     ) {
             this.id = null;

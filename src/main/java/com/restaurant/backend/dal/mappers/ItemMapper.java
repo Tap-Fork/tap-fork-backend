@@ -9,11 +9,6 @@ import java.nio.charset.StandardCharsets;
 @Component
 public class ItemMapper {
 
-    private final SubCategoryMapper subCategoryMapper;
-
-    public ItemMapper(SubCategoryMapper subCategoryMapper) {
-        this.subCategoryMapper = subCategoryMapper;
-    }
 
     public ItemDomain ToDomain(Item entity) {
 
@@ -23,7 +18,7 @@ public class ItemMapper {
                 entity.getPrice(),
                 entity.getDescription(),
                 entity.getCategory(),
-                subCategoryMapper.ToDomain(entity.getSubCategory()),
+                entity.getSubCategory(),
                 entity.getStatus()
         );
     }
@@ -36,8 +31,9 @@ public class ItemMapper {
                 domain.getPrice(),
                 domain.getDescription(),
                 domain.getCategory(),
-                domain.getStatus(),
-                subCategoryMapper.ToEntity(domain.getSubCategory())
-                );
+                domain.getSubCategory(),
+                domain.getStatus()
+
+        );
     }
 }

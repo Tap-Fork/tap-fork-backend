@@ -2,7 +2,6 @@ package com.restaurant.backend.dal.models;
 
 import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.Status;
-import com.restaurant.backend.dal.models.SubCategory;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
@@ -39,9 +38,8 @@ public class Item {
 
     @Getter
     @Setter
-    @ManyToOne
-    @JoinColumn(name = "subcategory_id")
-    private SubCategory subCategory;
+    @Column(name = "subcategory")
+    private String subCategory;
 
     @Getter
     @Setter
@@ -57,8 +55,9 @@ public class Item {
             Double price,
             String description,
             Category category,
-            Status status,
-            SubCategory subCategory
+            String subCategory,
+            Status status
+
     ) {
         this.name = name;
         this.price = price;
@@ -74,15 +73,16 @@ public class Item {
             Double price,
             String description,
             Category category,
-            Status status,
-            SubCategory subCategory
+            String subCategory,
+            Status status
     ) {
         this.id = id;
         this.name = name;
         this.price = price;
         this.description = description;
         this.category = category;
-        this.status = status;
         this.subCategory = subCategory;
+        this.status = status;
+
     }
 }
