@@ -177,6 +177,6 @@ public class OrderService {
             orderItemRepository.save(orderItem);
         }
 
-        return saved.getId();
+        return saved.getOrderNumber();
     }
 }
