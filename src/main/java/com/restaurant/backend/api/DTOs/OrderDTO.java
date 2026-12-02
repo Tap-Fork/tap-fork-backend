@@ -1,13 +1,21 @@
 package com.restaurant.backend.api.DTOs;
 
-import java.util.Date;
+import com.restaurant.backend.bll.enums.OrderItemStatus;
+
+import java.time.LocalDate;
 import java.util.List;
 
-public record OrderDTO (
+public record OrderDTO(
         Long tableId,
-        Long orderNumber,
-        Date createdAt,
+        LocalDate createdAt,
+        OrderItemStatus status,
         List<OrderItemDTO> items
 ) {
-
+    public OrderDTO(
+            Long tableId,
+            LocalDate createdAt,
+            OrderItemStatus status
+    ) {
+        this(tableId, createdAt, status, null);
+    }
 }

@@ -4,7 +4,7 @@ import com.restaurant.backend.bll.enums.OrderItemStatus;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.util.Date;
+import java.math.BigDecimal;
 
 public class OrderItemDomain {
     @Getter
@@ -19,19 +19,36 @@ public class OrderItemDomain {
     @Getter
     @Setter
     private OrderItemStatus status;
+    @Getter
+    @Setter
+    private Integer quantity;
+    @Getter
+    @Setter
+    private BigDecimal unitPrice;
+    @Getter
+    @Setter
+    private String choices;
+    @Getter
+    @Setter
+    private String removedIngredients;
 
-    public OrderItemDomain(Long id, Long orderId, Long itemId, OrderItemStatus status)
+    public OrderItemDomain(Long id, Long orderId, Long itemId, OrderItemStatus status, Integer quantity, BigDecimal unitPrice, String choices, String removedIngredients)
     {
         this.id = id;
-        this.orderId= orderId;
+        this.orderId = orderId;
         this.itemId = itemId;
         this.status = status;
+        this.quantity = quantity;
+        this.unitPrice = unitPrice;
+        this.choices = choices;
+        this.removedIngredients = removedIngredients;
     }
 
-    public OrderItemDomain(Long orderId, Long itemId, OrderItemStatus status)
+    public OrderItemDomain(Long orderId, Long itemId, OrderItemStatus status, Integer quantity, BigDecimal unitPrice, String choices, String removedIngredients)
     {
-        this.orderId= orderId;
-        this.itemId = itemId;
-        this.status = status;
+        this(null, orderId, itemId, status, quantity, unitPrice, choices, removedIngredients);
+    }
+
+    public OrderItemDomain(long l, long l1, long l2, OrderItemStatus orderItemStatus) {
     }
 }
