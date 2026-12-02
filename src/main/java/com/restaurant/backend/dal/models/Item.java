@@ -47,6 +47,11 @@ public class Item {
     @Enumerated(EnumType.STRING)
     private Status status;
 
+    @Getter
+    @Setter
+    @Column(name = "totalOrdered", nullable = false)
+    private Integer totalOrdered;
+
     public Item() {
     }
 
@@ -56,7 +61,8 @@ public class Item {
             String description,
             Category category,
             String subCategory,
-            Status status
+            Status status,
+            Integer totalOrdered
     ) {
         this.name = name;
         this.price = price;
@@ -64,6 +70,7 @@ public class Item {
         this.category = category;
         this.subCategory = subCategory;
         this.status = status;
+        this.totalOrdered = totalOrdered;
     }
 
     public Item(
@@ -73,7 +80,8 @@ public class Item {
             String description,
             Category category,
             String subCategory,
-            Status status
+            Status status,
+            Integer totalOrdered
     ) {
         this.id = id;
         this.name = name;
@@ -82,5 +90,6 @@ public class Item {
         this.category = category;
         this.subCategory = subCategory;
         this.status = status;
+        this.totalOrdered = totalOrdered;
     }
 }
