@@ -17,4 +17,8 @@ public interface ItemRepository {
     boolean existsById(Long id);
 
     List<ItemDomain> findAll();
+
+    List<ItemDomain> findTop5ByStatusOrderByTotalOrderedDesc(Status status);
+
+    void incrementTotalOrdered(Long itemId, int quantity);
 }

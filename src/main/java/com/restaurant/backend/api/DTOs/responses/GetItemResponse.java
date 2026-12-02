@@ -10,5 +10,6 @@ public record GetItemResponse(
         String description,
         Category category,
         String subCategory,
-        Status status
+        Status status,
+        Integer totalOrdered
 ) { }

@@ -23,6 +23,7 @@ public record ItemDTO(
                 item.getStatus()
         );
     }
+
     public ItemDTO(ItemDomain item) {
         this(
                 item.getName(),
