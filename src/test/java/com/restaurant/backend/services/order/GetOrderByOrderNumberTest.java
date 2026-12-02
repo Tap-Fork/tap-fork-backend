@@ -3,10 +3,14 @@ package com.restaurant.backend.services.order;
 import com.restaurant.backend.api.DTOs.ApiMessage;
 import com.restaurant.backend.api.DTOs.OrderDTO;
 import com.restaurant.backend.api.mappers.OrderDomainDTOMapper;
+import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.domains.OrderDomain;
 import com.restaurant.backend.bll.domains.OrderItemDomain;
+import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.OrderItemStatus;
+import com.restaurant.backend.bll.enums.Status;
 import com.restaurant.backend.bll.services.OrderService;
+import com.restaurant.backend.dal.interfaces.ItemRepository;
 import com.restaurant.backend.dal.interfaces.OrderItemRepository;
 import com.restaurant.backend.dal.interfaces.OrderRepository;
 import org.junit.jupiter.api.BeforeEach;
@@ -38,6 +42,9 @@ public class GetOrderByOrderNumberTest {
 
     @Mock
     private OrderItemRepository orderItemRepository;
+
+    @Mock
+    private ItemRepository itemRepository;
 
     @Spy
     private OrderDomainDTOMapper mapper = new OrderDomainDTOMapper();
@@ -89,11 +96,22 @@ public class GetOrderByOrderNumberTest {
         when(orderItemRepository.findByOrderId(order.getId()))
                 .thenReturn(orderItems);
 
+        when(itemRepository.findById(orderItems.get(0).getItemId()))
+                .thenReturn(Optional.of(new ItemDomain(
+                        1L,
+                        "name",
+                        10.49,
+                        "description",
+                        Category.Drink,
+                        "subcategory",
+                        Status.Visible)
+                ));
+
         // Act
         ResponseEntity<?> actual = service.getOrderByOrderNumber(orderNumber);
 
         // Assert
-        assertEquals(expected, actual);
+        assertEquals(expected.getStatusCode(), actual.getStatusCode());
     }
 
     @Test

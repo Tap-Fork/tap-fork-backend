@@ -2,10 +2,13 @@ package com.restaurant.backend.bll.services;
 
 import com.restaurant.backend.api.DTOs.ApiMessage;
 import com.restaurant.backend.api.DTOs.OrderDTO;
+import com.restaurant.backend.api.DTOs.responses.orders.GetOrderItemResponse;
+import com.restaurant.backend.api.DTOs.responses.orders.GetOrderResponse;
 import com.restaurant.backend.api.mappers.OrderDomainDTOMapper;
 import com.restaurant.backend.bll.domains.OrderDomain;
 import com.restaurant.backend.bll.domains.OrderItemDomain;
 import com.restaurant.backend.bll.enums.OrderItemStatus;
+import com.restaurant.backend.bll.exceptions.ItemNotFoundException;
 import com.restaurant.backend.bll.exceptions.OrderNotFoundException;
 import com.restaurant.backend.dal.interfaces.OrderItemRepository;
 import com.restaurant.backend.dal.interfaces.OrderRepository;
@@ -68,9 +71,9 @@ public class OrderService {
                     .body(new ApiMessage(status, "Failed to connect to database", null));
         }
 
-        List<OrderItemDomain> items;
+        List<OrderItemDomain> dbItems;
         try {
-            items = orderItemRepository.findByOrderId(order.getId());
+            dbItems = orderItemRepository.findByOrderId(order.getId());
         }
         catch (Exception ex) {
             int status = 500;
@@ -78,13 +81,31 @@ public class OrderService {
                     .status(status)
                     .body(new ApiMessage(status, "Failed to connect to database", null));
         }
-        order.setItems(items);
-        
-        OrderDTO orderDTO = orderDomainDTOMapper.toDTO(order);
+        List<GetOrderItemResponse> items = new ArrayList<>(List.of());
+        for (OrderItemDomain dbOrderItem : dbItems) {
+            ItemDomain dbItem = getItemById(dbOrderItem.getId());
+
+            items.add(new GetOrderItemResponse(
+                    dbOrderItem.getOrderId(),
+                    dbOrderItem.getItemId(),
+                    dbItem.getName(),
+                    dbOrderItem.getStatus(),
+                    dbOrderItem.getQuantity(),
+                    dbOrderItem.getUnitPrice())
+            );
+        }
+
+        GetOrderResponse response = new GetOrderResponse(
+                order.getTableId(),
+                order.getCreatedAt(),
+                order.getStatus(),
+                items
+        );
+
         int status = 200;
         return ResponseEntity
                 .status(status)
-                .body(new ApiMessage(status, "Order successfully got", orderDTO));
+                .body(new ApiMessage(status, "Order successfully got", response));
     }
 
     // Method
@@ -113,6 +134,10 @@ public class OrderService {
                 .body(new ApiMessage(code, "Order status successfully updated", order));
     }
 
+    public ItemDomain getItemById(Long id) {
+        return itemRepository.findById(id)
+                .orElseThrow(() -> new ItemNotFoundException("Item " + id + " cannot be found."));
+    }
 
     private String toJson(Object value) {
         if (value == null) {
