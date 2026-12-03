@@ -78,7 +78,7 @@ public class OrderService {
     private List<GetOrderItemResponse> mapFromOrderItemDomain(List<OrderItemDomain> dbItems) {
         List<GetOrderItemResponse> items = new ArrayList<>(List.of());
         for (OrderItemDomain dbOrderItem : dbItems) {
-            ItemDomain dbItem = getItemById(dbOrderItem.getId());
+            ItemDomain dbItem = getItemById(dbOrderItem.getItemId());
 
             items.add(new GetOrderItemResponse(
                     dbOrderItem.getOrderId(),
