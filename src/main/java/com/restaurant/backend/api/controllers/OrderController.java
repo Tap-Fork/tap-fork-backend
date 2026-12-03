@@ -35,7 +35,7 @@ public class OrderController {
         
     @GetMapping("/{orderNumber}")
     public ResponseEntity<?> getOrderByOrderNumber(@PathVariable Long orderNumber) {
-        return orderService.getOrderByOrderNumber(orderNumber);
+        return orderService.getOrderWithItemsByOrderNumber(orderNumber);
     }
 
     @PostMapping

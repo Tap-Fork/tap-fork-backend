@@ -9,6 +9,7 @@ import com.restaurant.backend.bll.domains.OrderItemDomain;
 import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.OrderItemStatus;
 import com.restaurant.backend.bll.enums.Status;
+import com.restaurant.backend.bll.exceptions.OrderNotFoundException;
 import com.restaurant.backend.bll.services.OrderService;
 import com.restaurant.backend.dal.interfaces.ItemRepository;
 import com.restaurant.backend.dal.interfaces.OrderItemRepository;
@@ -29,6 +30,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.doThrow;
@@ -108,7 +110,7 @@ public class GetOrderByOrderNumberTest {
                 ));
 
         // Act
-        ResponseEntity<?> actual = service.getOrderByOrderNumber(orderNumber);
+        ResponseEntity<?> actual = service.getOrderWithItemsByOrderNumber(orderNumber);
 
         // Assert
         assertEquals(expected.getStatusCode(), actual.getStatusCode());
@@ -119,19 +121,14 @@ public class GetOrderByOrderNumberTest {
         // Arrange
         Long orderNumber = 43L;
 
-        int status = 404;
-        ResponseEntity<?> expected = ResponseEntity
-                .status(status)
-                .body(new ApiMessage(status, "Failed to find Order", null));
-
         when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class)))
                 .thenReturn(Optional.empty());
 
-        // Act
-        ResponseEntity<?> actual = service.getOrderByOrderNumber(orderNumber);
-
-        // Assert
-        assertEquals(expected, actual);
+        // Act and Assert
+        assertThrows(
+                OrderNotFoundException.class,
+                () -> service.getOrderWithItemsByOrderNumber(orderNumber)
+        );
     }
 
     @Test
@@ -139,31 +136,21 @@ public class GetOrderByOrderNumberTest {
         // Arrange
         Long orderNumber = 43L;
 
-        int status = 500;
-        ResponseEntity<?> expected = ResponseEntity
-                .status(status)
-                .body(new ApiMessage(status, "Failed to connect to database", null));
-
         doThrow(new RuntimeException())
                 .when(repository)
                 .findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class));
 
-        // Act
-        ResponseEntity<?> actual = service.getOrderByOrderNumber(orderNumber);
-
-        // Assert
-        assertEquals(expected, actual);
+        // Act and Assert
+        assertThrows(
+                RuntimeException.class,
+                () -> service.getOrderWithItemsByOrderNumber(orderNumber)
+        );
     }
 
     @Test
     void getOrderByOrderNumber_shouldReturn500_whenRepositoryThrowsErrorOnCall2() {
         // Arrange
         Long orderNumber = order.getOrderNumber();
-
-        int status = 500;
-        ResponseEntity<?> expected = ResponseEntity
-                .status(status)
-                .body(new ApiMessage(status, "Failed to connect to database", null));
 
         when(repository.findOrderByOrderNumberAndCreatedAt(eq(orderNumber), any(LocalDate.class)))
                 .thenReturn(Optional.of(orderWithoutItems));
@@ -172,10 +159,10 @@ public class GetOrderByOrderNumberTest {
                 .when(orderItemRepository)
                 .findByOrderId(order.getId());
 
-        // Act
-        ResponseEntity<?> actual = service.getOrderByOrderNumber(orderNumber);
-
-        // Assert
-        assertEquals(expected, actual);
+        // Act and Assert
+        assertThrows(
+                RuntimeException.class,
+                () -> service.getOrderWithItemsByOrderNumber(orderNumber)
+        );
     }
 }

@@ -12,11 +12,9 @@ import com.restaurant.backend.bll.exceptions.ItemNotFoundException;
 import com.restaurant.backend.bll.exceptions.OrderNotFoundException;
 import com.restaurant.backend.dal.interfaces.OrderItemRepository;
 import com.restaurant.backend.dal.interfaces.OrderRepository;
-import com.restaurant.backend.dal.repositories.OrderRepositoryImpl;
 import org.springframework.http.ResponseEntity;
 import com.restaurant.backend.api.DTOs.requests.orders.CreateOrderItem;
 import com.restaurant.backend.bll.domains.ItemDomain;
-import com.restaurant.backend.bll.enums.OrderItemStatus;
 import com.restaurant.backend.bll.enums.Status;
 import com.restaurant.backend.dal.interfaces.ItemRepository;
 import org.springframework.stereotype.Service;
@@ -25,13 +23,9 @@ import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
 import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.util.Date;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-
-import java.time.LocalDate;
 
 @Service
 public class OrderService {
@@ -51,36 +45,37 @@ public class OrderService {
     }
 
     // Method
-    public ResponseEntity<?> getOrderByOrderNumber(Long orderNumber) {
-        LocalDate today = LocalDate.now();
+    public ResponseEntity<?> getOrderWithItemsByOrderNumber(Long orderNumber) {
+        OrderDomain order = getOrderByOrderNumber(orderNumber);
+        List<OrderItemDomain> dbItems = orderItemRepository.findByOrderId(order.getId());
+        List<GetOrderItemResponse> items = mapFromOrderItemDomain(dbItems);
+
+        GetOrderResponse response = new GetOrderResponse(
+                order.getTableId(),
+                order.getCreatedAt(),
+                order.getStatus(),
+                items
+        );
+
+        int status = 200;
+        return ResponseEntity
+                .status(status)
+                .body(new ApiMessage(status, "Order successfully got", response));
+    }
+
+    public OrderDomain getOrderByOrderNumber(Long orderNumber) {
         OrderDomain order;
         try {
             order = orderRepository.findOrderByOrderNumberAndCreatedAt(orderNumber, LocalDate.now())
                     .orElseThrow(() -> new OrderNotFoundException("Order not found"));
         }
         catch (OrderNotFoundException ex) {
-            int status = 404;
-            return ResponseEntity
-                    .status(status)
-                    .body(new ApiMessage(status, "Failed to find Order", null));
+            throw new OrderNotFoundException("Order not found");
         }
-        catch (Exception ex) {
-            int status = 500;
-            return ResponseEntity
-                    .status(status)
-                    .body(new ApiMessage(status, "Failed to connect to database", null));
-        }
+        return order;
+    }
 
-        List<OrderItemDomain> dbItems;
-        try {
-            dbItems = orderItemRepository.findByOrderId(order.getId());
-        }
-        catch (Exception ex) {
-            int status = 500;
-            return ResponseEntity
-                    .status(status)
-                    .body(new ApiMessage(status, "Failed to connect to database", null));
-        }
+    private List<GetOrderItemResponse> mapFromOrderItemDomain(List<OrderItemDomain> dbItems) {
         List<GetOrderItemResponse> items = new ArrayList<>(List.of());
         for (OrderItemDomain dbOrderItem : dbItems) {
             ItemDomain dbItem = getItemById(dbOrderItem.getId());
@@ -94,18 +89,7 @@ public class OrderService {
                     dbOrderItem.getUnitPrice())
             );
         }
-
-        GetOrderResponse response = new GetOrderResponse(
-                order.getTableId(),
-                order.getCreatedAt(),
-                order.getStatus(),
-                items
-        );
-
-        int status = 200;
-        return ResponseEntity
-                .status(status)
-                .body(new ApiMessage(status, "Order successfully got", response));
+        return items;
     }
 
     // Method
