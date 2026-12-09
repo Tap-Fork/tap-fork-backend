@@ -1,51 +1,49 @@
-
-name: CI
+name: Backend CI
 
 on:
   push:
-    branches:
-      - main
-      - development
-
+    branches: [main, development]
   pull_request:
-    branches:
-      - main
-      - development
+    branches: [main, development]
 
 jobs:
-  build-and-test:
+  build:
     runs-on: ubuntu-latest
-    env:
-      SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/testdb
-      SPRING_DATASOURCE_USERNAME: test
-      SPRING_DATASOURCE_PASSWORD: test
-
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_DB: testdb
-          POSTGRES_USER: test
-          POSTGRES_PASSWORD: test
-        ports:
-          - 5432:5432
-        options: >-
-          --health-cmd pg_isready
-          --health-interval 10s
-          --health-timeout 5s
-          --health-retries 5
     steps:
-      - name: Checkout repository
+    - name: Check out repository
+      uses: actions/checkout@v5
+
+    - name: Set up Java
+      uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: 17
+        cache: gradle
+
+    - name: Make Gradle wrapper executable
+      run: chmod +x gradlew
+
+    - name: Build application
+      run: ./gradlew bootJar
+
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
         uses: actions/checkout@v5
 
-      - name: Setup environment
+      - name: Set up Java
         uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: 25
+          java-version: "17"
+          cache: gradle
 
-      - name: Load gradle cache
-        uses: gradle/actions/setup-gradle@v5
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
 
-      - name: Build and test
-        run: ./gradlew build
+      - name: Run unit tests
+        run: ./gradlew clean test

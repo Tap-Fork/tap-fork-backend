@@ -27,6 +27,9 @@ public class ItemDomain {
     @Getter
     @Setter
     private Status status;
+    @Getter
+    @Setter
+    private Integer totalOrdered;
 
     public ItemDomain(
             Long id,
@@ -35,7 +38,8 @@ public class ItemDomain {
             String description,
             Category category,
             String subCategory,
-            Status status
+            Status status,
+            Integer totalOrdered
     ) {
             this.id = id;
             this.name = name;
@@ -44,6 +48,7 @@ public class ItemDomain {
             this.category = category;
             this.subCategory = subCategory;
             this.status = status;
+            this.totalOrdered = totalOrdered;
     }
 
     public ItemDomain(
@@ -52,7 +57,8 @@ public class ItemDomain {
             String description,
             Category category,
             String subCategory,
-            Status status
+            Status status,
+            Integer totalOrdered
     ) {
             this.id = null;
             this.name = name;
@@ -61,6 +67,7 @@ public class ItemDomain {
             this.category = category;
             this.subCategory = subCategory;
             this.status = status;
+            this.totalOrdered = totalOrdered;
     }
 
 }

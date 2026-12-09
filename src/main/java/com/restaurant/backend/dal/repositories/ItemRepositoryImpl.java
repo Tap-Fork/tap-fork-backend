@@ -60,6 +60,20 @@ public class ItemRepositoryImpl implements ItemRepository {
                 .map(itemMapper::ToDomain)
                 .toList();
     }
+    public List<ItemDomain> findAll() {
+        return jpaItemRepository.findAll().stream().map(itemMapper::ToDomain).toList();
+    }
+    @Override
+    public List<ItemDomain> findTop5ByStatusOrderByTotalOrderedDesc(Status status) {
+        return jpaItemRepository.findTop5ByStatusOrderByTotalOrderedDesc(status)
+                .stream()
+                .map(itemMapper::ToDomain)
+                .toList();
+    }
 
+    @Override
+    public void incrementTotalOrdered(Long itemId, int quantity) {
+        jpaItemRepository.incrementTotalOrdered(itemId, quantity);
+    }
 
 }

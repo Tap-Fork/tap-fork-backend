@@ -23,7 +23,7 @@ public record CreateItemRequest(
         @NotNull(message = "Category is required")
         Category category,
 
-        @Size(max = 500, message = "Description cannot exceed 500 characters")
+        @Size(max = 100, message = "Subcategory cannot exceed 100 characters")
         String subCategory,
 
         @NotNull(message = "Status is required")

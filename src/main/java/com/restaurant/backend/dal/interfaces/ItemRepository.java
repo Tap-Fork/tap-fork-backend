@@ -1,4 +1,4 @@
-package com.restaurant.backend.dal.interfaces;
+xpackage com.restaurant.backend.dal.interfaces;
 
 import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.enums.Status;
@@ -19,4 +19,9 @@ public interface ItemRepository {
     List<ItemDomain> findDistinctBySubCategory(String subCategory);
 
 
+    List<ItemDomain> findAll();
+
+    List<ItemDomain> findTop5ByStatusOrderByTotalOrderedDesc(Status status);
+
+    void incrementTotalOrdered(Long itemId, int quantity);
 }

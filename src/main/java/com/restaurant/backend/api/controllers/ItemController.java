@@ -3,7 +3,9 @@ package com.restaurant.backend.api.controllers;
 import com.restaurant.backend.api.DTOs.ItemDTO;
 import com.restaurant.backend.api.DTOs.requests.items.CreateItemRequest;
 import com.restaurant.backend.api.DTOs.requests.items.UpdateItemRequest;
+import com.restaurant.backend.api.DTOs.responses.GetAllItemsResponse;
 import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
+import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.services.ItemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -42,7 +44,7 @@ public class ItemController {
                 .body(itemId);
     }
 
-    @GetMapping("/available")
+    @GetMapping("/available") // for customers
     public ResponseEntity<List<GetItemResponse>> allAvailable() {
         return ResponseEntity.ok(itemService.getAllAvailableItems());
     }
@@ -50,6 +52,20 @@ public class ItemController {
     @GetMapping("/{subCategory}")
     public ResponseEntity<List<GetItemResponse>> getItemsBySubCategory(@PathVariable String subCategory){
         return ResponseEntity.ok(itemService.getItemsBySubCategory(subCategory));
+    }
+    @GetMapping // for employees
+    public ResponseEntity<List<GetAllItemsResponse>> getAllItems() {
+        return ResponseEntity.ok(itemService.getAllItems());
+    }
+
+    @GetMapping("/top") // for customers
+    public ResponseEntity<List<GetItemResponse>> topItems() {
+        return ResponseEntity.ok(itemService.getTopItems());
+    }
+
+    @GetMapping("/{id}") // for customers
+    public ResponseEntity<?> getItemById(@PathVariable Long id) {
+        return ResponseEntity.ok(itemService.getItemById(id));
     }
     
     @DeleteMapping("/{id}")
@@ -61,7 +77,7 @@ public class ItemController {
     @PutMapping("/{id}")
     public ResponseEntity<?> updateItem(
             @PathVariable Long id,
-            @RequestBody UpdateItemRequest request) {
+            @Valid @RequestBody UpdateItemRequest request) {
 
         ItemDTO dto = new ItemDTO(
                 request.name(),
