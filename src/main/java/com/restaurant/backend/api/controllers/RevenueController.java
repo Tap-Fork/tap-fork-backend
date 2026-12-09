@@ -1,12 +1,11 @@
 package com.restaurant.backend.api.controllers;
 
+import com.restaurant.backend.api.DTOs.requests.revenue.PutTargetRevenueRequest;
 import com.restaurant.backend.bll.enums.RevenuePeriod;
 import com.restaurant.backend.bll.services.RevenueService;
+import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
 
@@ -27,5 +26,11 @@ public class RevenueController {
         return ResponseEntity.ok(
                 revenueService.calculateRevenue(period)
         );
+    }
+
+    @PutMapping("/target")
+    public ResponseEntity<Void> getTargetRevenue(@Valid @RequestBody PutTargetRevenueRequest request) {
+        revenueService.updateTargetRevenue(request.restaurantId(), request.targetRevenue());
+        return ResponseEntity.ok().build();
     }
 }

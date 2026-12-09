@@ -1,7 +1,9 @@
 package com.restaurant.backend.bll.services;
 
+import com.restaurant.backend.bll.domains.RestaurantDomain;
 import com.restaurant.backend.bll.enums.RevenuePeriod;
 import com.restaurant.backend.dal.interfaces.OrderRepository;
+import com.restaurant.backend.dal.interfaces.RestaurantRepository;
 import org.springframework.stereotype.Service;
 
 import java.math.BigDecimal;
@@ -9,15 +11,16 @@ import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.TemporalAdjusters;
-import java.util.Date;
 
 @Service
 public class RevenueService {
 
     public final OrderRepository orderRepository;
+    public final RestaurantRepository restaurantRepository;
 
-    public RevenueService(OrderRepository orderRepository) {
+    public RevenueService(OrderRepository orderRepository, RestaurantRepository restaurantRepository) {
         this.orderRepository = orderRepository;
+        this.restaurantRepository = restaurantRepository;
     }
 
     public BigDecimal calculateRevenue(RevenuePeriod period) {
@@ -63,5 +66,11 @@ public class RevenueService {
                 orderRepository.calculateRevenueBetweenDates(start, end);
 
         return revenue != null ? revenue : BigDecimal.ZERO;
-  }
+    }
+
+    public void updateTargetRevenue(Long restaurantId, BigDecimal targetRevenue) {
+        RestaurantDomain domain = restaurantRepository.findById(restaurantId);
+        domain.setTargetRevenue(targetRevenue);
+        restaurantRepository.save(domain);
+    }
 }

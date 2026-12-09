@@ -29,7 +29,7 @@
 
         @Getter
         @Setter
-        @Enumerated(EnumType.STRING)
+        @Enumerated(EnumType.ORDINAL)
         private OrderItemStatus status;
 
         @Getter
