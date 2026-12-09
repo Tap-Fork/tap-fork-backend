@@ -1,10 +1,10 @@
-name: Backend CI
+name: Backend CI Restaurant
 
 on:
   push:
-    branches: [main, development]
+    branches: [main]
   pull_request:
-    branches: [main, development]
+    branches: [main]
 
 jobs:
   build:
