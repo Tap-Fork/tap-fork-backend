@@ -2,8 +2,12 @@ package com.restaurant.backend.dal.models;
 
 import com.restaurant.backend.bll.enums.OrderItemStatus;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.hibernate.annotations.ColumnDefault;
+
 import java.math.BigDecimal;
 
 import java.time.LocalDate;
@@ -12,6 +16,8 @@ import java.util.List;
 
 @Entity
 @Table(name = "orders")
+@NoArgsConstructor
+@AllArgsConstructor
 public class Order {
     @Id
     @Getter
@@ -43,35 +49,9 @@ public class Order {
     @Enumerated(EnumType.STRING)
     private OrderItemStatus status = OrderItemStatus.Ordered;
 
-    // NoArgsConstructor
-    public Order() {
-    }
-
-    // AllArgsConstructor
-    public Order(
-            Long id,
-            Long tableId,
-            Long orderNumber,
-            LocalDate createdAt,
-            OrderItemStatus status,
-            BigDecimal total
-    ) {
-        this.id = id;
-        this.tableId = tableId;
-        this.orderNumber = orderNumber;
-        this.createdAt = createdAt;
-        this.status = status;
-        this.total = total;
-    }
-
-    // Constructor
-    public Order(
-            Long tableId,
-            Long orderNumber,
-            LocalDate createdAt
-    ) {
-        this.tableId = tableId;
-        this.orderNumber = orderNumber;
-        this.createdAt = createdAt;
-    }
+    @Getter
+    @Setter
+    @Column(name = "paid", nullable = false)
+    @ColumnDefault("false")
+    private boolean paid = false;
 }

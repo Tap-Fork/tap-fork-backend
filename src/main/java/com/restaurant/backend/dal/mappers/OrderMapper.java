@@ -37,8 +37,9 @@ public class OrderMapper {
                 domain.getTableId(),
                 domain.getOrderNumber(),
                 domain.getCreatedAt(),
+                domain.getTotal(),
                 domain.getStatus(),
-                domain.getTotal()
+                false
         );
     }
 
