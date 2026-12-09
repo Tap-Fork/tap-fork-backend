@@ -1,4 +1,4 @@
-name: Backend CD
+name: Backend CD Restaurant
 on:
   workflow_run:
     workflows: ["Backend CI"]
