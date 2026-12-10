@@ -68,6 +68,11 @@ public class RevenueService {
         return revenue != null ? revenue : BigDecimal.ZERO;
     }
 
+    public BigDecimal getTargetRevenue(Long restaurantId) {
+        RestaurantDomain domain = restaurantRepository.findById(restaurantId);
+        return domain.getTargetRevenue();
+    }
+
     public void updateTargetRevenue(Long restaurantId, BigDecimal targetRevenue) {
         RestaurantDomain domain = restaurantRepository.findById(restaurantId);
         domain.setTargetRevenue(targetRevenue);
