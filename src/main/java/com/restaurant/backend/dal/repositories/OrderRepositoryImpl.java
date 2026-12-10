@@ -67,5 +67,15 @@ public class OrderRepositoryImpl implements OrderRepository {
         return jpaOrderRepository.findById(id)
                 .map(orderMapper::toDomain);
     }
+
+    @Override
+    public List<Long> findActiveTableIds(LocalDate date) {
+        return jpaOrderRepository.findActiveTableIds(date);
+    }
+
+    @Override
+    public int markTableAsPaid(Long tableId, LocalDate date) {
+        return jpaOrderRepository.markTableAsPaid(tableId, date);
+    }
 }
 

@@ -193,4 +193,28 @@ public class OrderService {
 
         return saved.getId();
     }
+
+    public ResponseEntity<?> getActiveTables() {
+        List<Long> tableIds;
+        try {
+            tableIds = orderRepository.findActiveTableIds(LocalDate.now());
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(new ApiMessage(500, "Failed to connect to database", null));
+        }
+        return ResponseEntity.status(200).body(tableIds);
+    }
+
+    public ResponseEntity<?> payTable(Long tableId) {
+        int tablesPaid;
+        try {
+            tablesPaid = orderRepository.markTableAsPaid(tableId, LocalDate.now());
+        } catch (Exception e) {
+            return ResponseEntity.status(500).body(new ApiMessage(500, "Failed to connect to database", null));
+        }
+
+        if (tablesPaid == 0) {
+            return ResponseEntity.status(404).body(new ApiMessage(404, "Failed to find table", null));
+        }
+        return ResponseEntity.status(200).body(new ApiMessage(200, "Table successfully paid", null));
+    }
 }

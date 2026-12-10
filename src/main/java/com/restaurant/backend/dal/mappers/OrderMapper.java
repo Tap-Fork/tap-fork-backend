@@ -16,7 +16,9 @@ public class OrderMapper {
                 entity.getOrderNumber(),
                 entity.getCreatedAt(),
                 entity.getTotal(),
-                entity.getStatus()
+                null,
+                entity.getStatus(),
+                entity.isPaid()
         );
     }
 
@@ -39,7 +41,7 @@ public class OrderMapper {
                 domain.getCreatedAt(),
                 domain.getTotal(),
                 domain.getStatus(),
-                false
+                domain.isPaid()
         );
     }
 

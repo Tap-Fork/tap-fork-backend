@@ -42,6 +42,7 @@ public class Order {
     @Getter
     @Setter
     @Column(name = "total", precision = 10, scale = 2, nullable = false)
+    @ColumnDefault("0")
     private BigDecimal total;
 
     @Getter

@@ -2,10 +2,12 @@ package com.restaurant.backend.dal.interfaces;
 
 import com.restaurant.backend.bll.domains.OrderDomain;
 import org.springframework.cglib.core.Local;
+import org.springframework.data.repository.query.Param;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Date;
+import java.util.List;
 import java.util.Optional;
 
 
@@ -23,4 +25,8 @@ public interface OrderRepository {
             LocalDate startDate,
             LocalDate endDate
     );
+
+    List<Long> findActiveTableIds(LocalDate date);
+
+    int markTableAsPaid(Long tableId, LocalDate date);
 }
