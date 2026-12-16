@@ -23,8 +23,7 @@ public class WebsocketHandler extends TextWebSocketHandler {
 
     @Override
     public void afterConnectionEstablished(WebSocketSession session) {
-        System.out.println("Connected: " + session.getId());
-    }
+        System.out.println("Connected: " + session.getId());    }
 
     @Override
     public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
