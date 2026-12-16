@@ -1,4 +1,4 @@
-name: Backend CI Restaurant
+name: Backend CI
 
 on:
   push:
