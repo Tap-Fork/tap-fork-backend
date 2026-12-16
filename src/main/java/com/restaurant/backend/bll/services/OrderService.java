@@ -118,7 +118,7 @@ public class OrderService {
             throw new IllegalArgumentException("Invalid Table ID");
         }
 
-        if (orderdto.orderNumber() != null && orderdto.orderNumber() < 0) {
+        if (orderdto.orderNumber() == null || orderdto.orderNumber() < 0) {
             throw new IllegalArgumentException("Invalid Order Number");
         }
 

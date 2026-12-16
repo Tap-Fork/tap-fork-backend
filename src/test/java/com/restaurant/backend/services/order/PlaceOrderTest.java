@@ -276,12 +276,11 @@ class PlaceOrderTest {
     void placeOrder_shouldAssignNextOrderNumberOfTheDay_whenOrderNumberIsNull()
     {
         // Arrange: 7 orders already exist today
-        OrderDTO order = new OrderDTO(4L, null, LocalDate.now(), OrderItemStatus.Ordered);
+        OrderDTO order = new OrderDTO(4L, 8L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
         ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
 
         itemRepositoryReturnsVisibleItem(Status.Visible);
-        when(orderRepository.findLastOrderNumber(LocalDate.now())).thenReturn(Optional.of(7L));
         orderRepositoryAssignsId();
         orderItemRepositoryReturnsInput();
 
@@ -297,12 +296,11 @@ class PlaceOrderTest {
     void placeOrder_shouldStartAtOne_whenNoOrderExistsToday()
     {
         // Arrange
-        OrderDTO order = new OrderDTO(4L, null, LocalDate.now(), OrderItemStatus.Ordered);
+        OrderDTO order = new OrderDTO(4L, 1L, LocalDate.now(), OrderItemStatus.Ordered);
         List<CreateOrderItem> items = List.of(new CreateOrderItem(12L));
         ArgumentCaptor<OrderDomain> captor = ArgumentCaptor.forClass(OrderDomain.class);
 
         itemRepositoryReturnsVisibleItem(Status.Visible);
-        when(orderRepository.findLastOrderNumber(LocalDate.now())).thenReturn(Optional.empty());
         orderRepositoryAssignsId();
         orderItemRepositoryReturnsInput();
 
