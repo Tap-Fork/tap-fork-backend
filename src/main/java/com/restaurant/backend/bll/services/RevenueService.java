@@ -54,16 +54,8 @@ public class RevenueService {
             );
         }
 
-            LocalDate start = LocalDate.from(
-                startDate.atStartOfDay(zone).toInstant()
-        );
-
-        LocalDate end = LocalDate.from(
-                endDate.atStartOfDay(zone).toInstant()
-        );
-
         BigDecimal revenue =
-                orderRepository.calculateRevenueBetweenDates(start, end);
+                orderRepository.calculateRevenueBetweenDates(startDate, endDate);
 
         return revenue != null ? revenue : BigDecimal.ZERO;
     }

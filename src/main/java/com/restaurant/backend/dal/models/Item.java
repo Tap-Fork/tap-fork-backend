@@ -50,7 +50,7 @@ public class Item {
     @Getter
     @Setter
     @Column(name = "totalOrdered", nullable = false)
-    private Integer totalOrdered;
+    private Integer totalOrdered = 0;
 
     public Item() {
     }
