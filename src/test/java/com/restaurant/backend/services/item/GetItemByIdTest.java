@@ -5,6 +5,7 @@ import com.restaurant.backend.api.DTOs.responses.GetItemResponse;
 import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.Status;
+import com.restaurant.backend.bll.exceptions.ItemNotFoundException;
 import com.restaurant.backend.bll.services.ItemService;
 import com.restaurant.backend.dal.interfaces.ItemRepository;
 
@@ -49,13 +50,11 @@ class GetItemByIdTest {
                 .thenReturn(Optional.of(expected));
 
         // Act
-        ResponseEntity<?> actual =
+        ItemDomain actual =
                 service.getItemById(expected.getId());
 
         // Assert
-        assertEquals(HttpStatus.OK, actual.getStatusCode());
-        assertNotNull(actual.getBody());
-        assertInstanceOf(GetItemResponse.class, actual.getBody());
+        assertNotNull(actual);
 
         verify(itemRepository).findById(expected.getId());
     }
@@ -69,13 +68,10 @@ class GetItemByIdTest {
         when(itemRepository.findById(id))
                 .thenReturn(Optional.empty());
 
-        // Act
-        ResponseEntity<?> actual = service.getItemById(id);
-
-        // Assert
-        assertEquals(HttpStatus.NOT_FOUND, actual.getStatusCode());
-        assertNotNull(actual.getBody());
-
-        verify(itemRepository).findById(id);
+        // Act & Assert
+        assertThrows(
+                ItemNotFoundException.class,
+                () -> service.getItemById(id)
+        );
     }
 }
