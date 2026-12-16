@@ -1,0 +1,41 @@
+$kind: http-request
+method: PUT
+url: '{{baseUrl}}/api/V1/items/{{createdItemId}}'
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+body:
+  type: json
+  content: |-
+    {
+      "name": "Margherita Pizza Updated",
+      "price": 14.99,
+      "description": "Updated classic tomato and mozzarella pizza",
+      "category": "Food",
+      "subCategory": "Pizza",
+      "status": "Visible"
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code is 200 OK", function () {
+          pm.response.to.have.status(200);
+      });
+
+      pm.test("Response has a message property", function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('message');
+      });
+
+      pm.test("Message confirms item was updated", function () {
+          const body = pm.response.json();
+          pm.expect(body.message).to.eql("Item successfully updated.");
+      });
+
+      pm.test("Response has a status property", function () {
+          const body = pm.response.json();
+          pm.expect(body).to.have.property('status');
+          pm.expect(body.status).to.eql(200);
+      });

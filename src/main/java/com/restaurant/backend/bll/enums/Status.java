@@ -1,4 +1,4 @@
-package com.restaurant.backend.enums;
+package com.restaurant.backend.bll.enums;
 
 public enum Status {
     Visible,

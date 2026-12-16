@@ -1,7 +1,7 @@
-package com.restaurant.backend.models;
+package com.restaurant.backend.dal.models;
 
-import com.restaurant.backend.enums.Category;
-import com.restaurant.backend.enums.Status;
+import com.restaurant.backend.bll.enums.Category;
+import com.restaurant.backend.bll.enums.Status;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
