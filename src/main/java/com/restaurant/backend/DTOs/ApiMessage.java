@@ -1,4 +1,4 @@
-package com.restaurant.backend.api.DTOs;
+package com.restaurant.backend.DTOs;
 
 public record ApiMessage(
         int status,

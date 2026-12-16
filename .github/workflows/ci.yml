@@ -1,0 +1,111 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Check out repository
+      uses: actions/checkout@v5
+
+    - name: Set up Java
+      uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: 25
+        cache: gradle
+
+    - name: Make Gradle wrapper executable
+      run: chmod +x gradlew
+
+    - name: Build application
+      run: ./gradlew bootJar
+
+
+    - name: Pick the runnable jar
+      run: cp "$(ls build/libs/*.jar | grep -v plain | head -n 1)" app.jar
+
+    - name: Upload JAR artifact (for CD)
+      uses: actions/upload-artifact@v4
+      with:
+         name: backend-jar
+         path: app.jar
+         if-no-files-found: error
+         retention-days: 7
+
+
+
+  test:
+    needs: build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Run unit tests
+        run: ./gradlew clean test jacocoTestReport
+
+      - name: Upload SonarQube artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: sonar-artifacts
+          path: |
+            build/classes/
+            build/reports/jacoco/test/jacocoTestReport.xml
+          if-no-files-found: error
+          retention-days: 3
+
+  sonarqube:
+    if: github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: gradle
+
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
+
+      - name: Cache SonarQube packages
+        uses: actions/cache@v4
+        with:
+          path: ~/.sonar/cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - name: Download SonarQube artifacts
+        uses: actions/download-artifact@v5
+        with:
+          name: sonar-artifacts
+          path: build/
+
+      - name: Run SonarQube analysis
+        run: ./gradlew sonar -x test
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
