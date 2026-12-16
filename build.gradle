@@ -2,6 +2,8 @@ plugins {
 	id 'java'
 	id 'org.springframework.boot' version '4.1.1'
 	id 'io.spring.dependency-management' version '1.1.7'
+	id 'jacoco'
+	id 'org.sonarqube' version '7.0.1.6134'
 }
 
 group = 'com.restaurant'
@@ -36,4 +38,35 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+}
+
+jacoco {
+	toolVersion = '0.8.14'
+}
+
+jacocoTestReport {
+	dependsOn test
+
+	reports {
+		xml.required = true
+		html.required = true
+	}
+}
+
+sonar {
+	properties {
+		property 'sonar.organization', 'dutchmvp26'
+		property 'sonar.projectKey', 'YOUR_RESTAURANT_PROJECT_KEY'
+		property 'sonar.projectName', 'Restaurant Backend'
+		property 'sonar.host.url', 'https://sonarcloud.io'
+
+		property 'sonar.coverage.exclusions', [
+				'**/repositoryimplementations/**',
+				'**/repository/**',
+				'**/domain/**',
+				'**/exception/**',
+				'**/entity/**',
+				'**/controller/**'
+		].join(',')
+	}
 }
