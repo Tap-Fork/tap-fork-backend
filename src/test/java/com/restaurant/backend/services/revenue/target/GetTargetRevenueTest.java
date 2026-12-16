@@ -46,7 +46,7 @@ public class GetTargetRevenueTest {
     }
 
     @Test
-    void getTargetRevenue_shouldThrowNotFoundError_whenRestaurantIdIsIncorrect() {
+    void getTargetRevenue_shouldThrowNullPointerError_whenRestaurantIdIsIncorrect() {
         // Arrange
         BigDecimal expected = BigDecimal.valueOf(13000);
         RestaurantDomain restaurant = new RestaurantDomain(restaurantId, expected);
