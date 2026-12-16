@@ -46,21 +46,9 @@ public class ItemService {
 
     }
 
-    public ResponseEntity<?> getItemById(Long id) {
+    public ItemDomain getItemById(Long id) {
         return itemRepository.findById(id)
-                .<ResponseEntity<?>>map(item -> ResponseEntity.ok(new GetItemResponse(
-                        item.getId(),
-                        item.getName(),
-                        item.getPrice(),
-                        item.getDescription(),
-                        item.getCategory(),
-                        item.getSubCategory(),
-                        item.getStatus(),
-                        item.getTotalOrdered()
-                )))
-                .orElseGet(() -> ResponseEntity
-                        .status(404)
-                        .body(new ApiMessage(404, "Item doesn't exist.", null)));
+                .orElseThrow(() -> new ItemNotFoundException("Item not found."));
     }
 
     public Long createItem(ItemDTO dto) {
