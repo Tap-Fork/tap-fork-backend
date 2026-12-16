@@ -49,7 +49,7 @@ public class ItemController {
         return ResponseEntity.ok(itemService.getAllAvailableItems());
     }
 
-    @GetMapping("/{subCategory}")
+    @GetMapping("/subcategory/{subCategory}")
     public ResponseEntity<List<GetItemResponse>> getItemsBySubCategory(@PathVariable String subCategory){
         return ResponseEntity.ok(itemService.getItemsBySubCategory(subCategory));
     }

@@ -1,4 +1,4 @@
-xpackage com.restaurant.backend.dal.interfaces;
+package com.restaurant.backend.dal.interfaces;
 
 import com.restaurant.backend.bll.domains.ItemDomain;
 import com.restaurant.backend.bll.enums.Status;

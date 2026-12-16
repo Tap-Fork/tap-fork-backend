@@ -190,12 +190,14 @@ public class ItemService {
         return itemRepository.findDistinctBySubCategory(subCategory)
             .stream()
             .map(item -> new GetItemResponse(
+                    item.getId(),
                     item.getName(),
                     item.getPrice(),
                     item.getDescription(),
                     item.getCategory(),
                     item.getSubCategory(),
-                    item.getStatus()
+                    item.getStatus(),
+                    item.getTotalOrdered()
             ))
             .toList();
     }
