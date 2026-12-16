@@ -189,6 +189,7 @@ public class OrderService {
         for (OrderItemDomain orderItem : orderItems) {
             orderItem.setOrderId(saved.getId());
             orderItemRepository.save(orderItem);
+            itemRepository.incrementTotalOrdered(orderItem.getItemId(), orderItem.getQuantity());
         }
 
         return saved.getId();

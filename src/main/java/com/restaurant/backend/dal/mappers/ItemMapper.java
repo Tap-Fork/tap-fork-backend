@@ -18,7 +18,8 @@ public class ItemMapper {
                 entity.getDescription(),
                 entity.getCategory(),
                 entity.getSubCategory(),
-                entity.getStatus()
+                entity.getStatus(),
+                entity.getTotalOrdered()
         );
     }
 
@@ -31,7 +32,8 @@ public class ItemMapper {
                 domain.getDescription(),
                 domain.getCategory(),
                 domain.getSubCategory(),
-                domain.getStatus()
+                domain.getStatus(),
+                domain.getTotalOrdered()
         );
     }
 }

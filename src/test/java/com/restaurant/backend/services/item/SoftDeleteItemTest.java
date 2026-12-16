@@ -1,18 +1,14 @@
+
 package com.restaurant.backend.services.item;
 
 import com.restaurant.backend.api.DTOs.ApiMessage;
-import com.restaurant.backend.api.DTOs.ItemDTO;
 import com.restaurant.backend.bll.domains.ItemDomain;
-import com.restaurant.backend.bll.enums.Category;
 import com.restaurant.backend.bll.enums.Status;
-import com.restaurant.backend.dal.interfaces.ItemRepository;
-import com.restaurant.backend.dal.interfaces.JpaItemRepository;
-import com.restaurant.backend.dal.models.Item;
 import com.restaurant.backend.bll.services.ItemService;
+import com.restaurant.backend.dal.interfaces.ItemRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -27,7 +23,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
-public class SoftDeleteItemTest {
+class SoftDeleteItemTest {
 
     @Mock
     private ItemRepository itemRepository;
@@ -45,12 +41,14 @@ public class SoftDeleteItemTest {
                 "Margherita pizza",
                 null,
                 null,
-                Status.Visible
+                Status.Visible,
+                null
         );
     }
 
     @Test
     void softDeleteItem_WhenItemExists_ShouldArchiveItem() {
+
         // Arrange
         Long id = 1L;
 
@@ -68,9 +66,9 @@ public class SoftDeleteItemTest {
         assertInstanceOf(ApiMessage.class, response.getBody());
 
         ApiMessage body = (ApiMessage) response.getBody();
+
         assertEquals(200, body.status());
         assertEquals("Item successfully archived", body.message());
-
         assertEquals(Status.Archived, item.getStatus());
 
         verify(itemRepository).findById(id);
@@ -79,6 +77,7 @@ public class SoftDeleteItemTest {
 
     @Test
     void softDeleteItem_WhenFindByIdThrowsException_ShouldReturnInternalServerError() {
+
         // Arrange
         Long id = 1L;
 
@@ -95,15 +94,16 @@ public class SoftDeleteItemTest {
         );
 
         ApiMessage body = (ApiMessage) response.getBody();
+
         assertEquals(500, body.status());
         assertEquals("Failed to connect to database", body.message());
 
         verify(itemRepository, never()).save(any(ItemDomain.class));
     }
 
-
     @Test
     void softDeleteItem_WhenSaveThrowsException_ShouldReturnInternalServerError() {
+
         // Arrange
         Long id = 1L;
 
@@ -123,6 +123,7 @@ public class SoftDeleteItemTest {
         );
 
         ApiMessage body = (ApiMessage) response.getBody();
+
         assertEquals(500, body.status());
         assertEquals("Failed to connect to database", body.message());
 

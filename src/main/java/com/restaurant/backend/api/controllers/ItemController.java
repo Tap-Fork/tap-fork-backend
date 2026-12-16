@@ -54,6 +54,11 @@ public class ItemController {
         return ResponseEntity.ok(itemService.getAllItems());
     }
 
+    @GetMapping("/top") // for customers
+    public ResponseEntity<List<GetItemResponse>> topItems() {
+        return ResponseEntity.ok(itemService.getTopItems());
+    }
+
     @GetMapping("/{id}") // for customers
     public ResponseEntity<?> getItemById(@PathVariable Long id) {
         return ResponseEntity.ok(itemService.getItemById(id));
