@@ -56,7 +56,7 @@ jacocoTestReport {
 sonar {
 	properties {
 		property 'sonar.organization', 'dutchmvp26'
-		property 'sonar.projectKey', 'YOUR_RESTAURANT_PROJECT_KEY'
+		property 'sonar.projectKey', 'Tap-Fork_tap-fork-backend'
 		property 'sonar.projectName', 'Restaurant Backend'
 		property 'sonar.host.url', 'https://sonarcloud.io'
 
