@@ -1,104 +1,122 @@
+
 package com.restaurant.backend.services.item;
 
-import com.restaurant.backend.DTOs.ApiMessage;
-import com.restaurant.backend.DTOs.ItemDTO;
-import com.restaurant.backend.enums.Category;
-import com.restaurant.backend.enums.Status;
-import com.restaurant.backend.interfaces.IItemRepository;
-import com.restaurant.backend.models.Item;
-import com.restaurant.backend.services.ItemService;
+import com.restaurant.backend.api.DTOs.ItemDTO;
+import com.restaurant.backend.bll.domains.ItemDomain;
+import com.restaurant.backend.bll.enums.Category;
+import com.restaurant.backend.bll.enums.Status;
+import com.restaurant.backend.bll.services.ItemService;
+import com.restaurant.backend.dal.interfaces.ItemRepository;
+import com.restaurant.backend.dal.models.Item;
+
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class UpdateItemTest {
 
     @Mock
-    private IItemRepository repo;
+    private ItemRepository itemRepository;
 
     @InjectMocks
     private ItemService service;
 
     @Test
-    void updateItem_shouldUpdateItem_whenValuesAreValidAndItemExists()
-    {
+    void updateItem_shouldUpdateItem_whenValuesAreValidAndItemExists() {
+
         // Arrange
         Long id = 1L;
-        Item existing = new Item(
+
+        ItemDomain existing = new ItemDomain(
+                id,
                 "CheeseBurger",
                 3.49,
                 "Very accurate description.",
                 Category.Food,
                 "Burger",
-                Status.Visible);
+                Status.Visible,
+                null
+        );
+
         Item expected = new Item(
                 "CheeseBurger",
                 3.99,
                 "Very accurate description.",
                 Category.Food,
                 "Burger",
-                Status.Visible
+                Status.Visible,
+                null
         );
-        ItemDTO ItemDTO = new ItemDTO(expected);
-        ArgumentCaptor<Item> captor = ArgumentCaptor.forClass(Item.class);
 
-        when(repo.existsById(id))
-                .thenReturn(true);
+        ItemDTO itemDTO = new ItemDTO(expected);
 
-        when(repo.save(any(Item.class)))
+        ArgumentCaptor<ItemDomain> captor =
+                ArgumentCaptor.forClass(ItemDomain.class);
+
+        when(itemRepository.findById(id))
+                .thenReturn(Optional.of(existing));
+
+        when(itemRepository.save(any(ItemDomain.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         // Act
-        service.UpdateItem(ItemDTO, id);
+        service.UpdateItem(itemDTO, id);
 
         // Assert
-        verify(repo).save(captor.capture());
+        verify(itemRepository).save(captor.capture());
 
-        Item actual = captor.getValue();
+        ItemDomain actual = captor.getValue();
 
         assertEquals(expected.getPrice(), actual.getPrice());
+
+        verify(itemRepository).findById(id);
     }
 
     @Test
-    void updateItem_shouldReturn400_whenItemDoesntExist()
-    {
-        // Arrange
-        int status = 400;
-        ResponseEntity<?> expected = ResponseEntity
-                .status(status)
-                .body(new ApiMessage(status, "Item doesn't exists.", null));
+    void updateItem_shouldReturn400_whenItemDoesntExist() {
 
+        // Arrange
         Long id = 1L;
+
         Item item = new Item(
                 "CheeseBurger",
                 3.99,
                 "Very accurate description.",
                 Category.Food,
                 "Burger",
-                Status.Visible
+                Status.Visible,
+                null
         );
-        ItemDTO ItemDTO = new ItemDTO(item);
-        ArgumentCaptor<Item> captor = ArgumentCaptor.forClass(Item.class);
 
-        when(repo.existsById(id))
-                .thenReturn(false);
+        ItemDTO itemDTO = new ItemDTO(item);
+
+        when(itemRepository.findById(id))
+                .thenReturn(Optional.empty());
 
         // Act
-        ResponseEntity<?> actual = service.UpdateItem(ItemDTO, id);
+        ResponseEntity<?> actual =
+                service.UpdateItem(itemDTO, id);
 
         // Assert
-        assertEquals(expected.getStatusCode(), actual.getStatusCode());
+        assertEquals(
+                HttpStatus.BAD_REQUEST,
+                actual.getStatusCode()
+        );
+
+        verify(itemRepository).findById(id);
+
+        verify(itemRepository, never()).save(any(ItemDomain.class));
     }
 }
